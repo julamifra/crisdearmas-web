@@ -1,0 +1,38 @@
+.page-action {
+  gap: 1em;
+  padding-inline: 1.25em;
+  min-height: max(44px, 10.6 * var(--unit));
+  font-size: var(--page-body-size, max(1.125rem, 4.5 * var(--unit)));
+  font-weight: 480;
+  letter-spacing: 0.01em;
+  color: var(--accent);
+  border: max(1.5px, 0.4 * var(--unit)) solid var(--accent);
+  transition: background-color 200ms, color 200ms;
+}
+
+.page-action-arrow {
+  display: none;
+  flex: none;
+  width: 1.3em;
+  height: auto;
+}
+
+.page-action:hover {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+@media (min-width: 35rem) and (min-aspect-ratio: 6/5) {
+  .page-action {
+    min-width: 11.9vw;
+    min-height: max(44px, 3.4vw);
+    border-width: max(1px, 0.13vw);
+    font-size: var(--page-body-size, max(0.9375rem, 1.28vw));
+    font-weight: 400;
+    color: inherit;
+  }
+
+  .page-action-arrow {
+    display: block;
+  }
+}

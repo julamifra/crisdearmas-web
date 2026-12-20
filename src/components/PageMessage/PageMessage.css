@@ -1,0 +1,18 @@
+.page-message {
+  padding-inline: 6.7vw;
+  text-align: center;
+}
+
+.page-message h1 {
+  letter-spacing: 0.018em;
+}
+
+.page-message p {
+  max-width: 38ch;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.page-message .page-action {
+  margin-top: clamp(1.5rem, 2vw, 3rem);
+}

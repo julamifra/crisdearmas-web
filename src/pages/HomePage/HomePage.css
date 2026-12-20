@@ -1,0 +1,177 @@
+.home-main {
+  --page-block-start: calc(112.9 * var(--unit) + var(--headroom));
+  --page-block-end: calc(6 * var(--unit));
+  width: calc(100 * var(--unit));
+  margin-inline: auto;
+}
+
+.portrait {
+  width: calc(114 * var(--unit));
+  left: 50.4%;
+  translate: -50% 0;
+  top: calc(13.5 * var(--unit) + var(--headroom));
+  mask-image: linear-gradient(black 73%, transparent 99%);
+  filter: contrast(1.09) saturate(1.06) brightness(0.99);
+}
+
+.home-intro {
+  width: 100%;
+  padding: 0 11% 0 12.8%;
+}
+
+.home-intro::before {
+  content: '';
+  position: absolute;
+  left: 7.1%;
+  inset-block: 6% 3%;
+  width: max(2px, 0.4 * var(--unit));
+  background: currentColor;
+}
+
+.home-main h1 {
+  font-size: var(--page-title-size, calc(7.25 * var(--unit)));
+  letter-spacing: 0.018em;
+}
+
+.profession {
+  font-size: var(--page-small-size, calc(5.1 * var(--unit)));
+  margin-top: 2%;
+  letter-spacing: 0.02em;
+  font-weight: 440;
+}
+
+.modality {
+  font-size: var(--page-body-size, max(0.9375rem, 4.12 * var(--unit)));
+  margin-top: 2.65%;
+  letter-spacing: 0.008em;
+  font-weight: 430;
+}
+
+.home-options {
+  right: 6.75%;
+  translate: 50% 0;
+  top: 21.5%;
+}
+
+.home-options span {
+  display: none;
+}
+
+.home-options a {
+  width: max(44px, 6.9 * var(--unit));
+  height: max(24px, 6.9 * var(--unit));
+  display: grid;
+  place-items: center;
+}
+
+.home-options a::before {
+  content: '';
+  height: 66%;
+  width: max(2px, 0.4 * var(--unit));
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.home-options [aria-current]::before {
+  height: 76%;
+  width: max(4px, 0.9 * var(--unit));
+  background: var(--accent);
+}
+
+.home-main > .appointment-button {
+  margin: 6.25% 0 0 7.7%;
+}
+
+@media (max-width: 24rem) and (max-height: 42rem) {
+  .home-main {
+    --page-block-end: 0.5rem;
+  }
+}
+
+@media (min-width: 35rem) and (min-aspect-ratio: 6/5) {
+  .home-main {
+    --page-block-start: calc(var(--header-height) + var(--page-block-gap));
+    --page-block-end: var(--page-block-gap);
+    width: 100%;
+    padding-inline-start: 11.6vw;
+  }
+
+  .portrait {
+    width: min(94svh, 64vw);
+    left: 70%;
+    top: auto;
+    bottom: 0;
+    mask-image: none;
+  }
+
+  .home-intro {
+    position: static;
+    margin-left: -2.5vw;
+    padding: 0 0 0 2.5vw;
+    width: 42vw;
+    border-left: 1px solid;
+  }
+
+  .home-intro::before {
+    display: none;
+  }
+
+  .home-intro h1 {
+    font-size: var(--page-title-size, max(1.6rem, 2.85vw));
+    margin-left: -0.05em;
+  }
+
+  .profession {
+    font-size: var(--page-small-size, max(1.125rem, 1.75vw));
+    margin-top: 0.5vw;
+    font-weight: 400;
+  }
+
+  .modality {
+    margin-top: 0.55vw;
+    font-size: var(--page-body-size, max(0.9375rem, 1.35vw));
+    font-weight: 400;
+  }
+
+  .home-main > .appointment-button {
+    margin: max(1rem, 2vw) 0 0;
+  }
+
+  .home-options {
+    right: max(26px, 3.65%);
+    top: 50%;
+    translate: 50% -50%;
+  }
+
+  .home-options a {
+    position: relative;
+    width: 44px;
+    height: max(36px, 7.2svh);
+  }
+
+  .home-options a::before {
+    height: 58%;
+    width: max(2px, 0.17vw);
+    transition: background-color 150ms;
+  }
+
+  .home-options [aria-current]::before {
+    height: 66%;
+    width: max(4px, 0.36vw);
+  }
+
+  .home-options a:is(:hover, :focus-visible)::before {
+    background: var(--accent);
+  }
+
+  .home-options a:is(:hover, :focus-visible) span {
+    display: block;
+    position: absolute;
+    right: 100%;
+    white-space: nowrap;
+    padding: 0.45em 0.8em;
+    font-size: var(--page-small-size);
+    background-color: var(--surface);
+    border-radius: 0.25rem;
+  }
+}

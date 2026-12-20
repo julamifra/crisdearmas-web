@@ -1,0 +1,36 @@
+.page-action.appointment-button {
+  --accent: var(--site-orange);
+  --surface: #000;
+  --appointment-label: #000;
+  min-width: calc(41.7 * var(--unit));
+  line-height: 1.15;
+}
+
+[data-theme="dark"] .appointment-button {
+  --surface: #192d3a;
+  --appointment-label: var(--accent);
+}
+
+.page-action.appointment-button:not(:hover) {
+  color: var(--appointment-label);
+}
+
+.appointment-button .page-action-arrow {
+  display: block;
+}
+
+@media (min-width: 35rem) and (min-aspect-ratio: 6/5) {
+  .page-action.appointment-button {
+    min-width: 11.9vw;
+  }
+
+  [data-theme="dark"] .appointment-button {
+    --appointment-label: #faf8f4;
+  }
+}
+
+@media (min-width: 48rem) and (min-aspect-ratio: 6/5) {
+  [data-theme="dark"] .appointment-button {
+    --appointment-label: #f5ecde;
+  }
+}

@@ -1,0 +1,99 @@
+@font-face {
+  font-family: Jost;
+  src: url('/fonts/Jost-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+.site {
+  --surface: #f9f1ea;
+  --accent: #a74d16;
+  --site-orange: #ffba73;
+  /* Escala la composición vertical con el ancho y la limita en tabletas. */
+  --unit: min(1vw, max(0.565svh, 3.5px));
+  --header-height: max(3.5rem, 10.5 * var(--unit));
+  --headroom: max(0px, 26svh - 47vw);
+  background: var(--surface);
+  color: #0b234a;
+  font-family: Jost, sans-serif;
+  line-height: 1.15;
+}
+
+.site[data-theme="dark"] {
+  --surface: #192d3a;
+  --accent: var(--site-orange);
+  color: #faf8f4;
+  background:
+    linear-gradient(#14263166, #0e222db3 61%, #172c3880),
+    var(--surface) url('/images/home/home-background-mobile.webp') center / cover;
+}
+
+.site ::selection {
+  color: var(--surface);
+  background: var(--accent);
+}
+
+.site :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.site button {
+  cursor: pointer;
+}
+
+.icon {
+  display: block;
+  background-color: currentColor;
+  mask: var(--icon) center / contain no-repeat;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+@media (min-width: 48rem) and (min-aspect-ratio: 6/5) {
+  .site {
+    --header-height: max(4rem, 10.5svh);
+    --site-orange: #f5ad69;
+  }
+
+  .site[data-theme="dark"] {
+    color: #f5ecde;
+    background:
+      linear-gradient(110deg, #24242655, #37333244 55%, #1c1d2126),
+      #23323e url('/images/home/home-background-desktop.webp') center / cover;
+  }
+}
+
+.page-centered {
+  --page-block-gap: clamp(1.25rem, 3svh, 2rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+  padding-block: var(--page-block-start, calc(var(--header-height) + var(--page-block-gap)))
+    var(--page-block-end, var(--page-block-gap));
+}
+
+.page-content {
+  --page-title-size: clamp(1.5rem, 6vw, 2.5rem);
+  --page-body-size: clamp(1rem, min(2.25vw, 2.25svh), 1.125rem);
+  --page-small-size: 0.9375rem;
+  --page-label-size: 0.8125rem;
+  font-size: var(--page-body-size);
+}
+
+.page-content h1 {
+  font-size: var(--page-title-size);
+  font-weight: 380;
+  line-height: 1.1;
+}
+
+.page-content h2 {
+  font-size: var(--page-body-size);
+}
+
+@media (min-width: 48rem) and (min-aspect-ratio: 6/5) {
+  .page-content {
+    --page-title-size: clamp(1.625rem, min(3.2vw, 5.5svh), 2.5rem);
+  }
+}

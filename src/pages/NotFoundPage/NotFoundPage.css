@@ -1,0 +1,6 @@
+.page-message .error-code {
+  color: var(--accent);
+  font-size: var(--page-title-size);
+  font-weight: 300;
+  line-height: 1;
+}

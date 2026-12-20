@@ -1,0 +1,147 @@
+.about-page {
+  --page-block-end: 0px;
+  line-height: 1.4;
+}
+
+.site:has(.about-page)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('/images/sobre-mi/about-background-mobile.webp') left bottom / 100% auto no-repeat;
+}
+
+.about-copy {
+  width: min(88%, 50ch);
+  margin-block: auto;
+  margin-inline: 6vw auto;
+  padding-bottom: 1.5rem;
+}
+
+.about-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: var(--page-label-size);
+  line-height: 1.25;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.about-label::before {
+  content: '';
+  width: 1.6rem;
+  height: 1px;
+  background: currentColor;
+}
+
+.about-copy h1 {
+  margin-top: 0.65rem;
+}
+
+.about-role {
+  margin-top: 0.3rem;
+}
+
+.about-role,
+.about-training {
+  font-size: var(--page-small-size);
+}
+
+.about-copy > .appointment-button {
+  margin-top: 0.9rem;
+}
+
+.about-bio,
+.about-training {
+  margin-top: 0.85rem;
+}
+
+.about-copy h2 {
+  margin-top: 1.25rem;
+}
+
+.about-therapy {
+  margin-top: 0.55rem;
+}
+
+.about-portrait {
+  width: min(92%, 50rem);
+  height: auto;
+}
+
+@media (min-width: 48rem) and (min-aspect-ratio: 6/5) {
+  .about-page {
+    --about-unit: min(1vw, 1.78svh, 18px);
+    --page-block-end: var(--page-block-gap);
+    position: relative;
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+  }
+
+  .site:has(.about-page)::before {
+    background: url('/images/sobre-mi/about-background-desktop.webp') left top / max(100%, 178svh) auto no-repeat;
+  }
+
+  .about-copy {
+    position: relative;
+    z-index: 1;
+    width: min(47.5vw, 61rem);
+    margin-inline: 46.7vw auto;
+    padding-bottom: 0;
+  }
+
+  .about-label {
+    gap: calc(1.35 * var(--about-unit));
+    letter-spacing: 0.065em;
+  }
+
+  .about-label::before {
+    width: calc(2.75 * var(--about-unit));
+    height: max(1px, 0.12 * var(--about-unit));
+  }
+
+  .about-copy h1 {
+    margin: calc(1.1 * var(--about-unit)) 0 0 calc(-0.3 * var(--about-unit));
+    letter-spacing: 0.031em;
+  }
+
+  .about-role {
+    margin-top: calc(0.45 * var(--about-unit));
+    letter-spacing: 0.035em;
+  }
+
+  .about-bio {
+    margin-top: calc(1.55 * var(--about-unit));
+  }
+
+  .about-bio span {
+    display: block;
+  }
+
+  .about-copy h2 {
+    margin-top: calc(2.65 * var(--about-unit));
+  }
+
+  .about-therapy {
+    margin-top: calc(1.1 * var(--about-unit));
+  }
+
+  .about-training {
+    margin-top: calc(1.75 * var(--about-unit));
+  }
+
+  .about-copy > .appointment-button {
+    order: 1;
+    margin-top: calc(3.05 * var(--about-unit));
+  }
+
+  .about-portrait {
+    position: absolute;
+    bottom: 0;
+    left: -4.3vw;
+    width: min(57vw, 101svh, 64rem);
+    max-width: none;
+    margin: 0;
+  }
+}

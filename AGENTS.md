@@ -1,0 +1,61 @@
+# Cris Web
+
+Web estática con React, Vite, Tailwind CSS y React Router. El alojamiento previsto es Hostinger y la integración con Supabase queda para una fase posterior.
+
+## Estructura del proyecto
+
+| Ruta | Contenido |
+| --- | --- |
+| `index.html` | Plantilla HTML de entrada de Vite. |
+| `src/main.jsx` | Punto de entrada de React. Monta `App` dentro de `BrowserRouter` y carga los estilos globales. |
+| `src/App.jsx` | Declaración de rutas. |
+| `src/routes.js` | Destinos internos y modalidades que comparten el router, la navegación y la portada. |
+| `src/components/PageLayout/` | Estructura de página y estilos compartidos. |
+| `src/components/PageLayout/siteCopy.js` | Textos en español e inglés que se comparten entre páginas o componentes. |
+| `src/components/Header/` | Cabecera y navegación principal. |
+| `src/components/Footer/` | Pie de página. |
+| `src/components/PageAction/` | Enlace de acción reutilizable de las páginas. |
+| `src/components/AppointmentButton/` | Enlace «Pedir cita» con el estilo del tema de la página. |
+| `src/components/PageMessage/` | Estructura común de las páginas de aviso con enlace de vuelta al inicio. |
+| `src/pages/HomePage/` | Portada (`/`) y variantes de consulta (`/terapia-online` y `/consulta-en-madrid`). |
+| `src/pages/AboutPage/` | Página «Sobre mí» (`/sobre`). |
+| `src/pages/AppointmentPage/` | Página para pedir cita (`/pedir-cita`). |
+| `src/pages/NotFoundPage/` | Página para rutas desconocidas (`*`). |
+| `src/index.css` | Hoja de estilos global que carga Tailwind CSS. |
+| `public/images/` | Imágenes públicas organizadas por página. El retrato de portada está en `public/images/home/home-cristina.webp`. |
+| `public/icons/` | Iconos SVG de la interfaz, como `icon-menu.svg`, `icon-calendar.svg` e `icon-instagram.svg`. |
+| `public/favicon/` | Favicons en SVG, PNG e ICO, `apple-touch-icon.png` y variantes clara, oscura y negra del logotipo de Psicohabit. `index.html` declara el favicon SVG y el icono para Apple. |
+| `public/fonts/` | Fuente variable `Jost-VariableFont_wght.ttf` y licencia `OFL.txt`. |
+| `public/.htaccess` | Regla de Hostinger que sirve `index.html` al abrir o recargar una ruta de React Router. |
+| `vite.config.js` | Configuración de Vite y sus plugins de React y Tailwind. |
+| `package.json` | Dependencias, versión compatible de Node.js y scripts. |
+| `README.md` | Instrucciones de desarrollo local y publicación. |
+
+Vite sirve los archivos de `public/` desde la raíz de la web. Usa rutas como `/icons/icon-menu.svg`, `/favicon/favicon.svg` y `/images/home/home-cristina.webp`.
+
+## Convenciones de React
+
+- Crea una carpeta por página en `src/pages/` y guarda juntos su JSX, sus estilos y las piezas que solo usa esa página.
+- Coloca los componentes reutilizados por distintas páginas en `src/components/`, cada uno con su JSX y sus estilos. Usa `children` cuando varias páginas compartan una estructura y aporten contenido distinto, como en `PageMessage`.
+- Usa nombres descriptivos para las variantes. Las modalidades de consulta usan claves de texto explícitas para conectar la ruta, el enlace y su traducción.
+- Registra las rutas en `src/App.jsx`. Define los destinos compartidos en `src/routes.js` y añade el enlace al menú si corresponde.
+- El idioma se obtiene de `?lang=en` y se comparte desde `PageLayout` mediante el contexto de `Outlet`. Conserva el idioma en los enlaces internos y guarda el contenido exclusivo de una página junto a su JSX.
+
+## Skills del proyecto
+
+| Skill | Cuándo usarla |
+| --- | --- |
+| [Impeccable](.agents/skills/impeccable/SKILL.md) | Al diseñar o revisar la interfaz, por ejemplo, al implementar una maqueta o ajustar la jerarquía, la tipografía, la accesibilidad o el comportamiento responsive. Consulta `PRODUCT.md` y `DESIGN.md` para el contexto del sitio. |
+| [Vercel Composition Patterns](.agents/skills/vercel-composition-patterns/SKILL.md) | Al crear o refactorizar componentes React que comparten estructura o estado, o cuyas variantes hacen difíciles de entender las props. Aplica la regla que encaje con el caso y conserva las convenciones del proyecto. |
+
+Las maquetas para Impeccable pueden adjuntarse al chat o guardarse en `design-references/`, fuera de `public/`. Indica la página y el tamaño de pantalla de cada referencia.
+
+## Tipografía
+
+Usa Jost como fuente del sitio web, en su versión variable `Jost-VariableFont_wght`.
+
+## Desarrollo y publicación
+
+- Usa Node.js 24 para desarrollo local. Ejecuta `npm ci` para instalar dependencias y `npm run dev` para arrancar Vite.
+- Ejecuta `npm run build` para generar `dist/` y `npm run preview` para revisar la compilación localmente.
+- En Hostinger se publica el contenido de `dist/` en `public_html/`, incluido `.htaccess`.

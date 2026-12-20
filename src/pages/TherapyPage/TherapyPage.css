@@ -1,0 +1,227 @@
+.therapy-page {
+  --therapy-ink: #0b1c34;
+  --therapy-copper: #bd8054;
+  --therapy-background: #f0e7e1;
+  --therapy-photo-height: clamp(16rem, 76vw, 22rem);
+  --page-block-start: calc(var(--header-height) + var(--page-block-gap) + clamp(0.75rem, 2svh, 1.25rem));
+  --page-block-end: var(--therapy-photo-height);
+  --modality-icon-size: 2rem;
+  --modality-gap: 0.75rem;
+  padding-inline: 6vw;
+  color: var(--therapy-ink);
+  line-height: 1.35;
+  background:
+    linear-gradient(
+      var(--therapy-background) calc(100% - var(--therapy-photo-height) - 0.75rem),
+      transparent calc(100% - var(--therapy-photo-height) + 3.75rem)
+    ),
+    var(--therapy-background) url('/images/shared/therapy-background-mobile.webp') right bottom / max(100%, 24rem) auto no-repeat;
+}
+
+.therapy-content {
+  max-width: 46rem;
+}
+
+.therapy-label {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 0.85rem;
+  font-size: var(--page-label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.therapy-label::before {
+  content: '';
+  width: 1.75rem;
+  height: 2px;
+  background-color: currentColor;
+}
+
+.therapy-intro {
+  margin-top: 0.85rem;
+}
+
+.therapy-topics {
+  margin-top: 1.5rem;
+}
+
+.therapy-approach {
+  margin-top: 1.125rem;
+}
+
+.therapy-content h2 {
+  margin-bottom: 0.55rem;
+  font-weight: 550;
+  line-height: 1.2;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+
+.therapy-topics-list {
+  line-height: 1.2;
+}
+
+.therapy-topics-list li {
+  position: relative;
+  padding-inline-start: 2.25em;
+  margin-bottom: 0.3em;
+  break-inside: avoid;
+}
+
+.therapy-topics-list li::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0.6em;
+  inset-inline-start: 0;
+  width: 1.3em;
+  height: 2px;
+  background-color: var(--therapy-copper);
+}
+
+.therapy-modalities {
+  display: grid;
+  max-width: 39rem;
+  margin-top: 1.5rem;
+}
+
+.therapy-modality {
+  display: grid;
+  grid-template-columns: var(--modality-icon-size) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--modality-gap);
+  min-height: 44px;
+}
+
+.therapy-modality + .therapy-modality {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--therapy-copper);
+}
+
+.therapy-modality-icon {
+  color: var(--therapy-copper);
+}
+
+.therapy-modality[data-modality='onlineTherapy'] {
+  --icon: url('/icons/icon-laptop.svg');
+}
+
+.therapy-modality[data-modality='madridConsultation'] {
+  --icon: url('/icons/icon-location.svg');
+}
+
+.therapy-modality-copy {
+  display: grid;
+  gap: 0.2em;
+}
+
+.therapy-modality-title {
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.therapy-modality-subtitle {
+  max-width: 25ch;
+  font-size: var(--page-small-size);
+  line-height: 1.25;
+}
+
+.therapy-modality:is(:hover, :focus-visible) .therapy-modality-title {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.therapy-abroad {
+  margin-top: 0.95rem;
+  font-size: var(--page-small-size);
+}
+
+.therapy-content > .appointment-button {
+  --accent: var(--therapy-copper);
+  --surface: var(--therapy-ink);
+  --appointment-label: var(--therapy-ink);
+  min-width: 0;
+  min-height: clamp(44px, 3.25vw, 52px);
+  margin-top: 0.75rem;
+  padding-inline: 1.5em;
+  font-weight: 500;
+  border-width: 2px;
+}
+
+.therapy-content > .appointment-button:focus-visible {
+  outline-color: var(--therapy-ink);
+}
+
+@media (min-width: 38rem) {
+  .therapy-topics-list {
+    columns: 2;
+    column-gap: 1.25rem;
+  }
+
+  .therapy-topics-list li:nth-child(4) {
+    break-before: column;
+  }
+
+  .therapy-modalities {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .therapy-modality:first-child {
+    padding-inline-end: 1.25rem;
+  }
+
+  .therapy-modality + .therapy-modality {
+    margin-top: 0;
+    padding-top: 0;
+    padding-inline-start: clamp(1.25rem, 2vw, 2rem);
+    border-top: 0;
+    border-inline-start: 1px solid var(--therapy-copper);
+  }
+}
+
+@media (min-width: 60rem) and (min-aspect-ratio: 6/5) {
+  .therapy-page {
+    --page-block-end: var(--page-block-gap);
+    --modality-icon-size: clamp(2rem, 2.75vw, 2.75rem);
+    --modality-gap: clamp(0.75rem, 1.25vw, 1.25rem);
+    padding-inline: 8.4vw;
+    line-height: 1.3;
+    background: var(--therapy-background) url('/images/shared/therapy-background-desktop.webp') center / cover no-repeat;
+  }
+
+  .therapy-content {
+    max-width: clamp(35rem, 56vw, 54rem);
+  }
+
+  .therapy-intro {
+    margin-top: 1rem;
+  }
+
+  .therapy-topics {
+    margin-top: clamp(1rem, 2.65svh, 1.5rem);
+  }
+
+  .therapy-topics-list {
+    column-gap: 0.5rem;
+  }
+
+  .therapy-topics-list li:first-child {
+    max-width: 18.5em;
+  }
+
+  .therapy-modalities {
+    margin-top: clamp(1.125rem, 3svh, 1.75rem);
+  }
+
+  .therapy-content > .appointment-button:not(:hover) {
+    background-color: var(--therapy-background);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .therapy-content > .appointment-button {
+    transition: none;
+  }
+}
