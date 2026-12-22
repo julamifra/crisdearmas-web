@@ -12,11 +12,10 @@ export const contactCopy = {
     instructions: 'Formulario de prueba. El envío está pendiente de configuración.',
     validated: 'Campos validados. Tu mensaje sigue en el formulario.',
     requiredText: 'Escribe al menos un carácter.',
-    consultation: 'Consulta online y en Madrid',
-    samples: 'Datos de ejemplo',
-    address: 'Dirección',
-    hours: 'Horario',
-    sampleHours: 'Lunes a viernes, 10:00–19:00',
+    onlineConsultation: 'Consulta online',
+    addressLabel: 'Dirección de ejemplo',
+    hoursLabel: 'Horario de atención',
+    hours: 'Lunes a viernes, de 10:00 a 20:00',
   },
   en: {
     intro: 'If you have questions about therapy or would like to get in touch, you can write to me here.',
@@ -31,14 +30,11 @@ export const contactCopy = {
     instructions: 'Demo form. Message delivery is pending setup.',
     validated: 'Fields validated. Your message is still in the form.',
     requiredText: 'Enter at least one character.',
-    consultation: 'Online and in-person sessions in Madrid',
-    samples: 'Example contact details',
-    address: 'Address',
-    hours: 'Hours',
-    sampleHours: 'Monday to Friday, 10:00–19:00',
+    onlineConsultation: 'Online sessions',
+    addressLabel: 'Example address',
+    hoursLabel: 'Opening hours',
+    hours: 'Monday to Friday, 10:00 to 20:00',
   },
 }
 
-export const contactExamples = {
-  address: 'Calle de Ejemplo, 12 · Madrid',
-}
+export const contactAddress = 'Calle de Ejemplo, 12 · Madrid'

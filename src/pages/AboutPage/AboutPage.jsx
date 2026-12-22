@@ -15,11 +15,16 @@ export default function AboutPage() {
         <p className="about-label">{t.about}</p>
         <h1>{profile.name}</h1>
         <p className="about-role">{t.role}{` · ${profile.licenseNumber}`}</p>
+        <p className="about-bio">{bio.intro}</p>
+        {bio.sections.map(({ title, paragraphs }) => (
+          <section className="about-section" key={title}>
+            <h2 className="about-label">{title}</h2>
+            {paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </section>
+        ))}
         <AppointmentButton />
-        <p className="about-bio">{bio.intro} <span>{bio.teaching}</span></p>
-        <h2 className="about-label">{bio.approach}</h2>
-        <p className="about-therapy">{bio.therapy}</p>
-        <p className="about-training">{bio.training}</p>
       </div>
       <img
         className="about-portrait pointer-events-none"

@@ -3,7 +3,7 @@ import { Link, useOutletContext } from 'react-router'
 import { contactEmail, contactPhone, instagramHandle, instagramUrl, whatsappUrl } from '../../data/contact.js'
 import { brand, profile } from '../../data/site.js'
 import { routes } from '../../routes.js'
-import { contactCopy, contactExamples } from './contactCopy.js'
+import { contactAddress, contactCopy } from './contactCopy.js'
 import './ContactPage.css'
 
 export default function ContactPage() {
@@ -75,9 +75,15 @@ export default function ContactPage() {
           <p className="contact-role">{t.role}{` · ${profile.licenseNumber}`}</p>
           <ul className="contact-channels" role="list">
             <li>
-              <Link to={routes.therapy + suffix}>
+              <Link to={routes.appointment + suffix}>
+                <span className="icon contact-video" aria-hidden="true" />
+                <span>{copy.onlineConsultation}</span>
+              </Link>
+            </li>
+            <li>
+              <Link to={routes.appointment + suffix}>
                 <span className="icon contact-location" aria-hidden="true" />
-                <span>{copy.consultation}</span>
+                <span>{t.madridConsultation}</span>
               </Link>
             </li>
             <li>
@@ -99,13 +105,16 @@ export default function ContactPage() {
               </a>
             </li>
           </ul>
-          <div className="contact-examples">
-            <h3>{copy.samples}</h3>
-            <dl>
-              <div><dt>{copy.address}</dt><dd>{contactExamples.address}</dd></div>
-              <div><dt>{copy.hours}</dt><dd>{copy.sampleHours}</dd></div>
-            </dl>
-          </div>
+          <dl className="contact-info">
+            <div>
+              <dt>{copy.addressLabel}</dt>
+              <dd>{contactAddress}</dd>
+            </div>
+            <div>
+              <dt>{copy.hoursLabel}</dt>
+              <dd>{copy.hours}</dd>
+            </div>
+          </dl>
         </aside>
       </div>
     </article>

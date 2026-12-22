@@ -18,7 +18,7 @@
   padding-bottom: 1.5rem;
 }
 
-.about-label {
+.about-copy .about-label {
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -42,27 +42,22 @@
 
 .about-role {
   margin-top: 0.3rem;
-}
-
-.about-role,
-.about-training {
   font-size: var(--page-small-size);
 }
 
 .about-copy > .appointment-button {
-  margin-top: 0.9rem;
+  margin-top: 1.5rem;
 }
 
-.about-bio,
-.about-training {
+.about-bio {
   margin-top: 0.85rem;
 }
 
-.about-copy h2 {
+.about-section {
   margin-top: 1.25rem;
 }
 
-.about-therapy {
+.about-section p {
   margin-top: 0.55rem;
 }
 
@@ -74,6 +69,7 @@
 @media (min-width: 48rem) and (min-aspect-ratio: 6/5) {
   .about-page {
     --about-unit: min(1vw, 1.78svh, 18px);
+    --about-portrait-width: min(50vw, 101svh, 64rem);
     --page-block-end: var(--page-block-gap);
     position: relative;
     line-height: 1.25;
@@ -92,7 +88,7 @@
     padding-bottom: 0;
   }
 
-  .about-label {
+  .about-copy .about-label {
     gap: calc(1.35 * var(--about-unit));
     letter-spacing: 0.065em;
   }
@@ -112,37 +108,18 @@
     letter-spacing: 0.035em;
   }
 
-  .about-bio {
-    margin-top: calc(1.55 * var(--about-unit));
-  }
-
-  .about-bio span {
-    display: block;
-  }
-
-  .about-copy h2 {
-    margin-top: calc(2.65 * var(--about-unit));
-  }
-
-  .about-therapy {
-    margin-top: calc(1.1 * var(--about-unit));
-  }
-
-  .about-training {
-    margin-top: calc(1.75 * var(--about-unit));
-  }
-
-  .about-copy > .appointment-button {
-    order: 1;
-    margin-top: calc(3.05 * var(--about-unit));
-  }
-
   .about-portrait {
     position: absolute;
-    bottom: 0;
+    top: max(0px, calc(100svh - var(--about-portrait-width) * 1199 / 1312));
     left: -4.3vw;
-    width: min(57vw, 101svh, 64rem);
+    width: var(--about-portrait-width);
     max-width: none;
     margin: 0;
+  }
+}
+
+@media (min-width: 85rem) and (min-height: 52rem) and (min-aspect-ratio: 6/5) {
+  .about-page {
+    --about-portrait-width: min(57vw, 101svh, 64rem);
   }
 }

@@ -3,8 +3,12 @@
   padding-inline: 6.7vw 5.3vw;
 }
 
+.site-brand {
+  min-width: 0;
+}
+
 .site-logo {
-  width: max(6.75rem, 30.5 * var(--unit));
+  width: max(7.5rem, 34 * var(--unit));
 }
 
 .menu-icon { --icon: url('/icons/icon-menu.svg'); }
@@ -15,6 +19,7 @@
 
 .site-toggle {
   order: 1;
+  flex-shrink: 0;
   width: max(44px, 7.7 * var(--unit));
   margin-left: 0.375rem;
   margin-right: min(0px, 3.85vw - 22px);
@@ -55,6 +60,7 @@
 }
 
 .site-actions {
+  flex-shrink: 0;
   margin-inline-start: auto;
 }
 
@@ -108,7 +114,7 @@ a.site-social:hover,
 
 @media (max-width: 23rem) {
   .site-logo {
-    width: 5.5rem;
+    width: 5.875rem;
   }
 }
 
@@ -125,7 +131,7 @@ a.site-social:hover,
   }
 
   .site-logo {
-    width: max(7rem, 9.25vw);
+    width: max(7.75rem, 10.25vw);
   }
 
   .site-toggle {
