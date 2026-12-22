@@ -1,0 +1,147 @@
+.professionals-page {
+  --professionals-wall: #fbece9;
+  --professionals-accent: #8a5318;
+  --professionals-photo-space: clamp(16rem, 90vw, 42rem);
+  --page-title-size: clamp(1.8125rem, 3.6vw, 2.3125rem);
+  min-height: 100svh;
+  padding: calc(var(--header-height) + clamp(1.5rem, 3.8svh, 2.25rem))
+    clamp(1.25rem, 6vw, 3.5rem) var(--professionals-photo-space);
+  line-height: 1.35;
+  background:
+    linear-gradient(
+      var(--professionals-wall) calc(100% - var(--professionals-photo-space) + 1rem),
+      transparent calc(100% - var(--professionals-photo-space) + 6.5rem)
+    ),
+    var(--professionals-wall) url('/images/profesionales/professionals-background-mobile.jpg')
+      center bottom / 100% auto no-repeat;
+}
+
+.professionals-section {
+  max-width: 46rem;
+}
+
+.professionals-section + .professionals-section {
+  margin-block-start: clamp(1.5rem, 3.8svh, 2.25rem);
+}
+
+.professionals-section + .professionals-section::before {
+  content: '';
+  display: block;
+  width: 3.5rem;
+  height: 2px;
+  margin-block-end: clamp(1.5rem, 4.2svh, 2.5rem);
+  background: var(--color-accent-dark);
+}
+
+.professionals-audience {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-block-end: 0.95rem;
+  font-size: clamp(0.8125rem, 1.05vw, 1.0625rem);
+  font-weight: 600;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+}
+
+.professionals-audience::before {
+  content: '';
+  flex: 0 0 2rem;
+  height: 2px;
+  background: currentColor;
+}
+
+.professionals-section h2 {
+  margin-block-end: 0.65rem;
+  font-size: var(--page-title-size);
+  font-weight: 420;
+  line-height: 1.12;
+}
+
+.professionals-section h3 {
+  margin-block: 0.75rem 0.2rem;
+  font-size: 1.125em;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.professionals-section p + p,
+.professionals-topics {
+  margin-block-start: 0.58rem;
+}
+
+.professionals-topics {
+  margin-block-end: 0.65rem;
+  padding-inline-start: 1.2em;
+  list-style: disc outside;
+}
+
+.professionals-topics li {
+  margin-block-end: 0.2em;
+  break-inside: avoid;
+}
+
+.professionals-topics li::marker {
+  color: var(--professionals-accent);
+}
+
+.professionals-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65em;
+  min-height: 44px;
+  margin-block-start: 0.45rem;
+  color: var(--professionals-accent);
+  font-size: 1.125em;
+  font-weight: 650;
+}
+
+.professionals-action:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.professionals-arrow {
+  --icon: url('/icons/icon-arrow-right.svg');
+  flex: 0 0 auto;
+  width: 1.15em;
+}
+
+@media (min-width: 64rem) and (min-aspect-ratio: 6/5) {
+  .professionals-page {
+    --page-body-size: clamp(1rem, 1.225vw, 1.25rem);
+    padding-inline: clamp(4rem, 9.4vw, 11rem);
+    padding-block-end: clamp(2.5rem, 5.5svh, 4rem);
+    line-height: 1.28;
+    background:
+      radial-gradient(
+        ellipse 21rem 6rem at calc(100% - 5rem) 2.5rem,
+        rgb(251 236 233 / 84%),
+        transparent
+      ),
+      linear-gradient(
+        90deg,
+        transparent 28%,
+        rgb(251 236 233 / 93%) 49%,
+        rgb(251 236 233 / 91%) 63%,
+        transparent 78%
+      ),
+      var(--professionals-wall) url('/images/profesionales/professionals-background-desktop.jpg')
+        center bottom / cover no-repeat;
+  }
+
+  .professionals-section {
+    max-width: clamp(34rem, 57vw, 58rem);
+  }
+
+  .professionals-audience {
+    margin-block-end: 1.125rem;
+  }
+}
+
+@media (min-width: 75rem) and (min-aspect-ratio: 6/5) {
+  .professionals-topics {
+    columns: 2;
+    column-gap: 2rem;
+  }
+}

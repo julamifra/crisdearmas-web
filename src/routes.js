@@ -2,6 +2,7 @@ export const routes = {
   home: '/',
   about: '/sobre',
   therapy: '/terapia',
+  professionals: '/profesionales',
   blog: '/blog',
   contact: '/contacto',
   appointment: '/pedir-cita',
@@ -10,7 +11,7 @@ export const routes = {
   privacyPolicy: '/politica-de-privacidad',
 }
 
-export const mainNavigation = ['home', 'about', 'therapy', 'blog', 'contact']
+export const mainNavigation = ['home', 'about', 'therapy', 'professionals', 'blog', 'contact']
 export const legalNavigation = ['legalNotice', 'privacyPolicy', 'cookies']
 
 export const consultationRoutes = [
