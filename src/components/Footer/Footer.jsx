@@ -1,8 +1,8 @@
 import { Link, NavLink } from 'react-router'
 import { instagramUrl, linkedinUrl } from '../../data/contact.js'
-import { footerCopy, university } from '../../data/footer.js'
 import { brand, profile } from '../../data/site.js'
 import { legalNavigation, mainNavigation, routes } from '../../routes.js'
+import { footerCopy, university } from './footerContent.js'
 import './Footer.css'
 
 export default function Footer({ t, language, suffix }) {
@@ -44,18 +44,19 @@ export default function Footer({ t, language, suffix }) {
           <p>{copy.teachingIntro}</p>
           <ul className="footer-courses" role="list">
             <li>
-              <div>
+              <a href={university.coreSkills.url} target="_blank" rel="noopener">
                 <strong>{university.coreSkills.school}</strong> · {copy.personalSkills}
-                <br />
-                <a href={university.coreSkills.url} target="_blank" rel="noopener">
+                <span className="footer-course-program">
                   {copy.coreSkills}{' '}<span className="icon footer-arrow footer-arrow-external" aria-hidden="true" />
-                </a>
-              </div>
+                </span>
+              </a>
             </li>
             <li>
               <a href={university.entrepreneurship.url} target="_blank" rel="noopener">
-                <strong>{university.entrepreneurship.school}</strong> · {copy.entrepreneurship}{' '}
-                <span className="icon footer-arrow footer-arrow-external" aria-hidden="true" />
+                <strong>{university.entrepreneurship.school}</strong> · {copy.entrepreneurship}
+                <span className="footer-course-program">
+                  {copy.psychologyDegree}{' '}<span className="icon footer-arrow footer-arrow-external" aria-hidden="true" />
+                </span>
               </a>
             </li>
           </ul>
@@ -75,7 +76,7 @@ export default function Footer({ t, language, suffix }) {
             {legalNavigation.map(page => (
               <li key={page}>
                 <NavLink to={routes[page] + suffix} end>
-                  {page === 'privacyPolicy' ? copy.privacy : t[page]}
+                  {t[page]}
                 </NavLink>
               </li>
             ))}

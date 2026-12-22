@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { Link, useOutletContext } from 'react-router'
-import { contactCopy, contactExamples, instagramHandle, instagramUrl, whatsappNumber, whatsappUrl } from '../../data/contact.js'
+import { contactEmail, contactPhone, instagramHandle, instagramUrl, whatsappUrl } from '../../data/contact.js'
 import { brand, profile } from '../../data/site.js'
 import { routes } from '../../routes.js'
+import { contactCopy, contactExamples } from './contactCopy.js'
 import './ContactPage.css'
 
 export default function ContactPage() {
@@ -80,6 +81,12 @@ export default function ContactPage() {
               </Link>
             </li>
             <li>
+              <a href={`mailto:${contactEmail}`}>
+                <span className="icon contact-email" aria-hidden="true" />
+                <span>{contactEmail}</span>
+              </a>
+            </li>
+            <li>
               <a href={instagramUrl} target="_blank" rel="noopener">
                 <span className="icon instagram-icon" aria-hidden="true" />
                 <span>{`Instagram ${instagramHandle}`}</span>
@@ -88,14 +95,13 @@ export default function ContactPage() {
             <li>
               <a href={whatsappUrl} target="_blank" rel="noopener">
                 <span className="icon whatsapp-icon" aria-hidden="true" />
-                <span>WhatsApp {whatsappNumber}</span>
+                <span>WhatsApp {contactPhone}</span>
               </a>
             </li>
           </ul>
           <div className="contact-examples">
             <h3>{copy.samples}</h3>
             <dl>
-              <div><dt>{copy.email}</dt><dd>{contactExamples.email}</dd></div>
               <div><dt>{copy.address}</dt><dd>{contactExamples.address}</dd></div>
               <div><dt>{copy.hours}</dt><dd>{copy.sampleHours}</dd></div>
             </dl>

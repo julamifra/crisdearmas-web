@@ -13,7 +13,9 @@ Las rutas se declaran en `src/App.jsx` y las páginas están en `src/pages/`. La
 
 Todas las rutas usan `src/components/PageLayout/PageLayout.jsx`. Este componente mantiene la cabecera y el pie y muestra el contenido de cada página dentro de `<Outlet />`. Los componentes y las páginas tienen su propia carpeta con el JSX y los estilos correspondientes.
 
-Edita los textos en español e inglés, los datos de contacto y el contenido del blog en `src/data/`. Los datos compartidos del sitio están en `src/data/site.js`.
+Los datos compartidos están en `src/data/site.js` (marca, perfil e idiomas) y `src/data/contact.js` (canales de contacto). Los textos comunes en español e inglés están en `src/components/PageLayout/siteCopy.js`.
+
+El contenido propio de cada página o componente vive junto a su JSX. Los artículos del blog están en `src/pages/BlogPage/articles.js`, los borradores legales en `src/pages/LegalPage/legalCopy.js` y la información de docencia del pie en `src/components/Footer/footerContent.js`.
 
 La ruta `/sobre` presenta a Cristina de Armas. La ruta `/pedir-cita` muestra un aviso hasta que se defina el canal de reserva. Las rutas desconocidas muestran la página 404 con un enlace para volver al inicio.
 

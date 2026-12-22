@@ -1,7 +1,11 @@
 import { useOutletContext } from 'react-router'
 import PageMessage from '../../components/PageMessage/PageMessage.jsx'
-import { appointmentPending } from '../../data/pageMessages.js'
 import { brand } from '../../data/site.js'
+
+const appointmentPending = {
+  es: 'La reserva de citas aún no está disponible en esta web.',
+  en: 'Booking is not yet available on this website.',
+}
 
 export default function AppointmentPage() {
   const { t, language } = useOutletContext()

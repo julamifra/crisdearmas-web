@@ -1,16 +1,29 @@
 import { useOutletContext } from 'react-router'
-import PageMessage from '../../components/PageMessage/PageMessage.jsx'
-import { legalPending } from '../../data/pageMessages.js'
+import PageAction from '../../components/PageAction/PageAction.jsx'
 import { brand } from '../../data/site.js'
+import { routes } from '../../routes.js'
+import { legalDocuments, legalDraftStatus } from './legalCopy.js'
+import './LegalPage.css'
 
 export default function LegalPage({ document }) {
-  const { t, language } = useOutletContext()
+  const { t, language, suffix } = useOutletContext()
   const title = t[document]
+  const sections = legalDocuments[document][language]
 
   return (
-    <PageMessage pageTitle={`${title} | ${brand.wordmark}`}>
-      <h1>{title}</h1>
-      <p className="mt-4">{legalPending[language]}</p>
-    </PageMessage>
+    <article className="page-content page-centered legal-page" aria-labelledby="legal-page-title">
+      <title>{`${title} | ${brand.wordmark}`}</title>
+      <header className="legal-page-heading">
+        <h1 id="legal-page-title">{title}</h1>
+        <p>{legalDraftStatus[language]}</p>
+      </header>
+      {sections.map(({ heading, paragraphs }) => (
+        <section key={heading}>
+          <h2>{heading}</h2>
+          {paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+        </section>
+      ))}
+      <PageAction to={routes.home + suffix}>{t.back}</PageAction>
+    </article>
   )
 }

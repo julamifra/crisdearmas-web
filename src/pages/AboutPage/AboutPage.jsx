@@ -1,7 +1,7 @@
 import { useOutletContext } from 'react-router'
 import AppointmentButton from '../../components/AppointmentButton/AppointmentButton.jsx'
-import { aboutPortrait, biography } from '../../data/about.js'
 import { brand, profile } from '../../data/site.js'
+import { aboutPortrait, biography } from './aboutContent.js'
 import './AboutPage.css'
 
 export default function AboutPage() {

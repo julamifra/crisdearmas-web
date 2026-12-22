@@ -16,10 +16,6 @@ export const therapyCopy = {
     ],
     approachTitle: '¿Cómo trabajamos?',
     approach: 'Desde las primeras sesiones trabajaremos en reducir el malestar que te trae a consulta y en comprender las causas para conseguir que te sientas bien de verdad. Identificaremos patrones y aprenderemos nuevos recursos para gestionar tu vida.',
-    modalityDescriptions: {
-      onlineTherapy: 'Por videollamada desde una plataforma segura',
-      madridConsultation: 'En C/ Alberto Aguilera 8, Chamberí, Madrid.',
-    },
     abroad: '¿Vives en el extranjero? Consulta si puedo atenderte online en tu país de residencia.',
   },
   en: {
@@ -39,10 +35,6 @@ export const therapyCopy = {
     ],
     approachTitle: 'How do we work together?',
     approach: 'From the first sessions, we’ll work to ease the distress that brings you to therapy and understand what’s behind it so you can feel better in a lasting way. We’ll identify patterns and build new skills to help you manage everyday life.',
-    modalityDescriptions: {
-      onlineTherapy: 'By video call on a secure platform',
-      madridConsultation: 'At Calle Alberto Aguilera 8, Chamberí, Madrid.',
-    },
     abroad: 'Do you live abroad? Ask whether I can see you online in your country of residence.',
   },
 }

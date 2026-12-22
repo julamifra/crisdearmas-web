@@ -1,4 +1,4 @@
-import { consultationRoutes, routes } from '../routes.js'
+import { consultationRoutes, routes } from '../../routes.js'
 
 export const homePortrait = '/images/home/home-cristina.webp'
 

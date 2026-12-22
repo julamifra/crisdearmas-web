@@ -1,7 +1,7 @@
 import { NavLink, useOutletContext } from 'react-router'
 import AppointmentButton from '../../components/AppointmentButton/AppointmentButton.jsx'
-import { homeOptions, homePortrait } from '../../data/home.js'
 import { brand, profile } from '../../data/site.js'
+import { homeOptions, homePortrait } from './homeContent.js'
 import './HomePage.css'
 
 export default function HomePage({ modality = 'consultationOverview' }) {

@@ -1,4 +1,4 @@
-import { profile } from './site.js'
+import { profile } from '../../data/site.js'
 
 export const footerCopy = {
   es: {
@@ -8,7 +8,7 @@ export const footerCopy = {
     personalSkills: 'Habilidades Personales (ADE)',
     coreSkills: 'Programa Comillas Core Skills',
     entrepreneurship: 'Emprendimiento y Desarrollo Profesional en Psicología',
-    privacy: 'Privacidad',
+    psychologyDegree: 'Grado en Psicología',
   },
   en: {
     navigation: 'Navigation',
@@ -17,7 +17,7 @@ export const footerCopy = {
     personalSkills: 'Personal Skills (Business Administration)',
     coreSkills: 'Comillas Core Skills Programme',
     entrepreneurship: 'Entrepreneurship and Professional Development in Psychology',
-    privacy: 'Privacy',
+    psychologyDegree: 'Bachelor’s Degree in Psychology',
   },
 }
 
@@ -30,6 +30,6 @@ export const university = {
   },
   entrepreneurship: {
     school: 'CIHS',
-    url: 'https://repositorio.comillas.edu/xmlui/bitstream/handle/11531/99142/Gu%C3%ADa%20Docente.pdf?sequence=1&isAllowed=y',
+    url: 'https://www.comillas.edu/grados/grado-en-psicologia/',
   },
 }

@@ -4,7 +4,7 @@
 }
 
 .site-logo {
-  width: max(6.25rem, 28.3 * var(--unit));
+  width: max(6.75rem, 30.5 * var(--unit));
 }
 
 .menu-icon { --icon: url('/icons/icon-menu.svg'); }
@@ -108,7 +108,7 @@ a.site-social:hover,
 
 @media (max-width: 23rem) {
   .site-logo {
-    width: 5.25rem;
+    width: 5.5rem;
   }
 }
 
@@ -125,7 +125,7 @@ a.site-social:hover,
   }
 
   .site-logo {
-    width: max(6.5rem, 8.5vw);
+    width: max(7rem, 9.25vw);
   }
 
   .site-toggle {

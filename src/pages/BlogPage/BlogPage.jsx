@@ -1,9 +1,10 @@
 import { Link, useLocation, useOutletContext, useParams, useSearchParams } from 'react-router'
 import PageAction from '../../components/PageAction/PageAction.jsx'
-import { articles, blogCopy, featuredSlug } from '../../data/blog.js'
 import { brand } from '../../data/site.js'
 import { routes } from '../../routes.js'
 import NotFoundPage from '../NotFoundPage/NotFoundPage.jsx'
+import { articles, featuredSlug } from './articles.js'
+import { blogCopy } from './blogCopy.js'
 import './BlogPage.css'
 
 function BlogPhoto({ src }) {

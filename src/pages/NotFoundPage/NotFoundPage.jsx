@@ -1,8 +1,12 @@
 import { useOutletContext } from 'react-router'
 import PageMessage from '../../components/PageMessage/PageMessage.jsx'
-import { notFoundTitle } from '../../data/pageMessages.js'
 import { brand } from '../../data/site.js'
 import './NotFoundPage.css'
+
+const notFoundTitle = {
+  es: 'Página no encontrada',
+  en: 'Page not found',
+}
 
 export default function NotFoundPage() {
   const { language } = useOutletContext()

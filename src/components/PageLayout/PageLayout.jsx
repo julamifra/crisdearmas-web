@@ -1,9 +1,10 @@
 import { useEffect } from 'react'
 import { Outlet, useLocation, useMatch, useSearchParams } from 'react-router'
-import { brand, siteCopy } from '../../data/site.js'
+import { brand } from '../../data/site.js'
 import { routes } from '../../routes.js'
 import Header from '../Header/Header.jsx'
 import Footer from '../Footer/Footer.jsx'
+import { siteCopy } from './siteCopy.js'
 import './PageLayout.css'
 
 export default function PageLayout() {

@@ -1,12 +1,11 @@
-import { Link, useOutletContext } from 'react-router'
+import { useOutletContext } from 'react-router'
 import AppointmentButton from '../../components/AppointmentButton/AppointmentButton.jsx'
 import { brand } from '../../data/site.js'
-import { therapyCopy } from '../../data/therapy.js'
-import { consultationRoutes } from '../../routes.js'
+import { therapyCopy } from './therapyCopy.js'
 import './TherapyPage.css'
 
 export default function TherapyPage() {
-  const { t, language, suffix } = useOutletContext()
+  const { t, language } = useOutletContext()
   const copy = therapyCopy[language]
 
   return (
@@ -28,17 +27,6 @@ export default function TherapyPage() {
           <h2 id="therapy-approach-title">{copy.approachTitle}</h2>
           <p>{copy.approach}</p>
         </section>
-        <div className="therapy-modalities" role="group" aria-label={t.sections}>
-          {consultationRoutes.map(({ path, modality }) => (
-            <Link className="therapy-modality" data-modality={modality} key={path} to={path + suffix}>
-              <span className="icon therapy-modality-icon" aria-hidden="true" />
-              <span className="therapy-modality-copy">
-                <span className="therapy-modality-title">{t[modality]}</span>
-                <span className="therapy-modality-subtitle">{copy.modalityDescriptions[modality]}</span>
-              </span>
-            </Link>
-          ))}
-        </div>
         <p className="therapy-abroad">{copy.abroad}</p>
         <AppointmentButton />
       </div>

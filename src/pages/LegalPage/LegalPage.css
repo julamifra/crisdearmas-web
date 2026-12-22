@@ -1,0 +1,22 @@
+.legal-page {
+  --page-block-end: clamp(2.5rem, 5vw, 4.5rem);
+  width: min(68ch, 100% - 2.5rem);
+  margin-inline: auto;
+  align-items: flex-start;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.legal-page-heading p {
+  margin-top: 0.5rem;
+  color: var(--color-slate-light);
+  font-size: var(--page-small-size);
+}
+
+.legal-page h2 {
+  font-weight: 500;
+}
+
+.legal-page section p {
+  margin-top: 0.5em;
+  overflow-wrap: anywhere;
+}
