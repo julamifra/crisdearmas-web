@@ -1,16 +1,16 @@
 import { useEffect } from 'react'
 import { Outlet, useLocation, useMatch, useSearchParams } from 'react-router'
+import { brand, siteCopy } from '../../data/site.js'
 import { routes } from '../../routes.js'
 import Header from '../Header/Header.jsx'
 import Footer from '../Footer/Footer.jsx'
-import { siteCopy } from './siteCopy.js'
 import './PageLayout.css'
 
 export default function PageLayout() {
   const { pathname } = useLocation()
   const isHome = Boolean(useMatch(routes.home))
   const theme = isHome ? 'dark' : 'light'
-  const logoSrc = isHome ? '/favicon/logo-psicohabit-light.svg' : '/favicon/logo-psicohabit-dark.svg'
+  const logoSrc = isHome ? brand.logos.light : brand.logos.dark
   const [params, setParams] = useSearchParams()
   const language = params.get('lang') === 'en' ? 'en' : 'es'
   const t = siteCopy[language]

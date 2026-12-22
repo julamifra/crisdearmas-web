@@ -1,12 +1,9 @@
 import { useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router'
-import { instagramUrl, mainNavigation, routes } from '../../routes.js'
+import { instagramUrl, linkedinUrl, whatsappUrl } from '../../data/contact.js'
+import { brand, languageOptions } from '../../data/site.js'
+import { mainNavigation, routes } from '../../routes.js'
 import './Header.css'
-
-const languageOptions = [
-  { code: 'es', label: 'Español' },
-  { code: 'en', label: 'English' },
-]
 
 export default function Header({ t, suffix, logoSrc, language, onLanguageChange }) {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -29,7 +26,7 @@ export default function Header({ t, suffix, logoSrc, language, onLanguageChange 
       }}
     >
       <Link className="site-brand" to={routes.home + suffix} onClick={closeMenu}>
-        <img className="site-logo" src={logoSrc} alt="psicohabit." />
+        <img className="site-logo" src={logoSrc} alt={brand.wordmark} />
       </Link>
       <button
         ref={menuButton}
@@ -53,15 +50,15 @@ export default function Header({ t, suffix, logoSrc, language, onLanguageChange 
         ))}
       </nav>
       <div className="site-actions flex items-center">
-        <a className="site-social grid place-items-center" href={instagramUrl} aria-label="Instagram">
+        <a className="site-social grid place-items-center" href={instagramUrl} target="_blank" rel="noopener" aria-label="Instagram">
           <span className="icon instagram-icon" aria-hidden="true" />
         </a>
-        <span className="site-social grid place-items-center" role="img" aria-label="LinkedIn">
+        <a className="site-social grid place-items-center" href={linkedinUrl} target="_blank" rel="noopener" aria-label="LinkedIn">
           <span className="icon linkedin-icon" aria-hidden="true" />
-        </span>
-        <span className="site-social grid place-items-center" role="img" aria-label="WhatsApp">
+        </a>
+        <a className="site-social grid place-items-center" href={whatsappUrl} target="_blank" rel="noopener" aria-label="WhatsApp">
           <span className="icon whatsapp-icon" aria-hidden="true" />
-        </span>
+        </a>
         <div className="language-picker flex items-center" role="group" aria-label={t.language}>
           {languageOptions.map(({ code, label }) => (
             <button

@@ -1,31 +1,9 @@
 import { Link, NavLink } from 'react-router'
-import { instagramUrl, legalNavigation, mainNavigation, routes } from '../../routes.js'
+import { instagramUrl, linkedinUrl } from '../../data/contact.js'
+import { footerCopy, university } from '../../data/footer.js'
+import { brand, profile } from '../../data/site.js'
+import { legalNavigation, mainNavigation, routes } from '../../routes.js'
 import './Footer.css'
-
-const footerCopy = {
-  es: {
-    navigation: 'Navegación',
-    teaching: 'Docencia universitaria',
-    teachingIntro: 'Cristina de Armas es profesora en la Universidad Pontificia Comillas.',
-    personalSkills: 'Habilidades Personales (ADE)',
-    coreSkills: 'Programa Comillas Core Skills',
-    entrepreneurship: 'Emprendimiento y Desarrollo Profesional en Psicología',
-    privacy: 'Privacidad',
-  },
-  en: {
-    navigation: 'Navigation',
-    teaching: 'University teaching',
-    teachingIntro: 'Cristina de Armas teaches at Comillas Pontifical University.',
-    personalSkills: 'Personal Skills (Business Administration)',
-    coreSkills: 'Comillas Core Skills Programme',
-    entrepreneurship: 'Entrepreneurship and Professional Development in Psychology',
-    privacy: 'Privacy',
-  },
-}
-
-const linkedinUrl = 'https://www.linkedin.com/in/cristina-de-armas-rodr%C3%ADguez-abb045171/'
-const coreSkillsUrl = 'https://www.comillas.edu/otros-estudios/programa-comillas-core-skills/'
-const entrepreneurshipUrl = 'https://repositorio.comillas.edu/xmlui/bitstream/handle/11531/99142/Gu%C3%ADa%20Docente.pdf?sequence=1&isAllowed=y'
 
 export default function Footer({ t, language, suffix }) {
   const copy = footerCopy[language]
@@ -36,19 +14,19 @@ export default function Footer({ t, language, suffix }) {
         <section className="footer-contact" aria-labelledby="footer-contact-name">
           <img
             className="footer-wordmark"
-            src="/favicon/logo-psicohabit-light.svg"
-            width="5134" height="1030" alt="psicohabit."
+            src={brand.logos.light}
+            width="5134" height="1030" alt={brand.wordmark}
           />
-          <h2 id="footer-contact-name" className="footer-contact-name">Cristina de Armas</h2>
-          <p>{t.role} · M-34292</p>
+          <h2 id="footer-contact-name" className="footer-contact-name">{profile.name}</h2>
+          <p>{t.role}{` · ${profile.licenseNumber}`}</p>
           <div className="footer-contact-actions">
             <Link className="footer-contact-link" to={routes.contact + suffix}>
               {t.contact}<span className="icon footer-arrow" aria-hidden="true" />
             </Link>
-            <a className="footer-social-link" href={instagramUrl} aria-label="Instagram">
+            <a className="footer-social-link" href={instagramUrl} target="_blank" rel="noopener" aria-label="Instagram">
               <span className="icon instagram-icon" aria-hidden="true" />
             </a>
-            <a className="footer-social-link" href={linkedinUrl} aria-label="LinkedIn">
+            <a className="footer-social-link" href={linkedinUrl} target="_blank" rel="noopener" aria-label="LinkedIn">
               <span className="icon linkedin-icon" aria-hidden="true" />
             </a>
           </div>
@@ -67,16 +45,16 @@ export default function Footer({ t, language, suffix }) {
           <ul className="footer-courses" role="list">
             <li>
               <div>
-                <strong>ICADE</strong> · {copy.personalSkills}
+                <strong>{university.coreSkills.school}</strong> · {copy.personalSkills}
                 <br />
-                <a href={coreSkillsUrl}>
+                <a href={university.coreSkills.url} target="_blank" rel="noopener">
                   {copy.coreSkills}{' '}<span className="icon footer-arrow footer-arrow-external" aria-hidden="true" />
                 </a>
               </div>
             </li>
             <li>
-              <a href={entrepreneurshipUrl}>
-                <strong>CIHS</strong> · {copy.entrepreneurship}{' '}
+              <a href={university.entrepreneurship.url} target="_blank" rel="noopener">
+                <strong>{university.entrepreneurship.school}</strong> · {copy.entrepreneurship}{' '}
                 <span className="icon footer-arrow footer-arrow-external" aria-hidden="true" />
               </a>
             </li>
@@ -85,13 +63,13 @@ export default function Footer({ t, language, suffix }) {
         <div className="footer-university">
           <img
             className="footer-university-logo"
-            src="/icons/icon-logo-comillas-light.svg"
-            width="389" height="261" alt="Universidad Pontificia Comillas"
+            src={university.logo}
+            width="389" height="261" alt={university.name}
           />
         </div>
       </div>
       <div className="site-footer-bottom">
-        <small>© Psicohabit {new Date().getFullYear()}</small>
+        <small>{`© ${brand.name} `}{new Date().getFullYear()}</small>
         <nav aria-label={t.legal}>
           <ul className="site-footer-legal" role="list">
             {legalNavigation.map(page => (

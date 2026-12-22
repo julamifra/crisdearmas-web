@@ -1,50 +1,9 @@
 import { useState } from 'react'
 import { Link, useOutletContext } from 'react-router'
-import { instagramUrl, routes } from '../../routes.js'
+import { contactCopy, contactExamples, instagramHandle, instagramUrl, whatsappNumber, whatsappUrl } from '../../data/contact.js'
+import { brand, profile } from '../../data/site.js'
+import { routes } from '../../routes.js'
 import './ContactPage.css'
-
-const contactCopy = {
-  es: {
-    intro: 'Si tienes dudas sobre la terapia o quieres ponerte en contacto conmigo, puedes escribirme aquí.',
-    form: 'Escríbeme un mensaje',
-    name: 'Nombre',
-    email: 'Correo electrónico',
-    subject: 'Asunto',
-    optional: 'opcional',
-    message: 'Mensaje',
-    privacy: 'Por tu privacidad, evita incluir datos de salud en el mensaje.',
-    send: 'Enviar mensaje',
-    instructions: 'Formulario de prueba. El envío está pendiente de configuración.',
-    validated: 'Campos validados. Tu mensaje sigue en el formulario.',
-    requiredText: 'Escribe al menos un carácter.',
-    consultation: 'Consulta online y en Madrid',
-    samples: 'Datos de ejemplo',
-    phone: 'Teléfono',
-    address: 'Dirección',
-    hours: 'Horario',
-    sampleHours: 'Lunes a viernes, 10:00–19:00',
-  },
-  en: {
-    intro: 'If you have questions about therapy or would like to get in touch, you can write to me here.',
-    form: 'Write me a message',
-    name: 'Name',
-    email: 'Email',
-    subject: 'Subject',
-    optional: 'optional',
-    message: 'Message',
-    privacy: 'For your privacy, please avoid including health information in your message.',
-    send: 'Send message',
-    instructions: 'Demo form. Message delivery is pending setup.',
-    validated: 'Fields validated. Your message is still in the form.',
-    requiredText: 'Enter at least one character.',
-    consultation: 'Online and in-person sessions in Madrid',
-    samples: 'Example contact details',
-    phone: 'Phone',
-    address: 'Address',
-    hours: 'Hours',
-    sampleHours: 'Monday to Friday, 10:00–19:00',
-  },
-}
 
 export default function ContactPage() {
   const { t, language, suffix } = useOutletContext()
@@ -72,7 +31,7 @@ export default function ContactPage() {
 
   return (
     <article className="page-content page-centered contact-page">
-      <title>{`${t.contact} | psicohabit.`}</title>
+      <title>{`${t.contact} | ${brand.wordmark}`}</title>
       <div className="contact-layout">
         <section className="contact-compose" aria-labelledby="contact-title">
           <h1 id="contact-title">{t.contact}</h1>
@@ -111,8 +70,8 @@ export default function ContactPage() {
         </section>
 
         <aside className="contact-details" aria-labelledby="contact-name">
-          <h2 id="contact-name">Cristina de Armas</h2>
-          <p className="contact-role">{t.role} · M-34292</p>
+          <h2 id="contact-name">{profile.name}</h2>
+          <p className="contact-role">{t.role}{` · ${profile.licenseNumber}`}</p>
           <ul className="contact-channels" role="list">
             <li>
               <Link to={routes.therapy + suffix}>
@@ -121,18 +80,23 @@ export default function ContactPage() {
               </Link>
             </li>
             <li>
-              <a href={instagramUrl}>
+              <a href={instagramUrl} target="_blank" rel="noopener">
                 <span className="icon instagram-icon" aria-hidden="true" />
-                <span>Instagram @psicohabit</span>
+                <span>{`Instagram ${instagramHandle}`}</span>
+              </a>
+            </li>
+            <li>
+              <a href={whatsappUrl} target="_blank" rel="noopener">
+                <span className="icon whatsapp-icon" aria-hidden="true" />
+                <span>WhatsApp {whatsappNumber}</span>
               </a>
             </li>
           </ul>
           <div className="contact-examples">
             <h3>{copy.samples}</h3>
             <dl>
-              <div><dt>{copy.email}</dt><dd>contacto@psicohabit.example</dd></div>
-              <div><dt>{copy.phone}</dt><dd>+34 9XX XXX XXX</dd></div>
-              <div><dt>{copy.address}</dt><dd>Calle de Ejemplo, 12 · Madrid</dd></div>
+              <div><dt>{copy.email}</dt><dd>{contactExamples.email}</dd></div>
+              <div><dt>{copy.address}</dt><dd>{contactExamples.address}</dd></div>
               <div><dt>{copy.hours}</dt><dd>{copy.sampleHours}</dd></div>
             </dl>
           </div>

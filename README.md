@@ -13,6 +13,8 @@ Las rutas se declaran en `src/App.jsx` y las páginas están en `src/pages/`. La
 
 Todas las rutas usan `src/components/PageLayout/PageLayout.jsx`. Este componente mantiene la cabecera y el pie y muestra el contenido de cada página dentro de `<Outlet />`. Los componentes y las páginas tienen su propia carpeta con el JSX y los estilos correspondientes.
 
+Edita los textos en español e inglés, los datos de contacto y el contenido del blog en `src/data/`. Los datos compartidos del sitio están en `src/data/site.js`.
+
 La ruta `/sobre` presenta a Cristina de Armas. La ruta `/pedir-cita` muestra un aviso hasta que se defina el canal de reserva. Las rutas desconocidas muestran la página 404 con un enlace para volver al inicio.
 
 ## Build y alojamiento en Hostinger

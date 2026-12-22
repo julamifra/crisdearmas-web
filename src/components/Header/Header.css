@@ -62,7 +62,7 @@
   width: 1.5rem;
 }
 
-.site-social[role="img"] {
+.site-social + .site-social {
   width: clamp(1.625rem, 20vw - 2.375rem, 2.75rem);
 }
 

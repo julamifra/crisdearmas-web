@@ -1,8 +1,9 @@
 import { Link, useLocation, useOutletContext, useParams, useSearchParams } from 'react-router'
 import PageAction from '../../components/PageAction/PageAction.jsx'
+import { articles, blogCopy, featuredSlug } from '../../data/blog.js'
+import { brand } from '../../data/site.js'
 import { routes } from '../../routes.js'
 import NotFoundPage from '../NotFoundPage/NotFoundPage.jsx'
-import { articles, blogCopy, featuredSlug } from './blogContent.js'
 import './BlogPage.css'
 
 function BlogPhoto({ src }) {
@@ -55,7 +56,7 @@ export default function BlogPage() {
 
   return (
     <div className="page-content page-centered blog-page">
-      <title>{`${t.blog} | psicohabit.`}</title>
+      <title>{`${t.blog} | ${brand.wordmark}`}</title>
       <div className="blog-layout">
         <div className="blog-heading">
           <h1>{t.blog}</h1>
@@ -120,7 +121,7 @@ export function BlogArticlePage() {
 
   return (
     <div className="page-content page-centered blog-page">
-      <title>{`${title} | psicohabit.`}</title>
+      <title>{`${title} | ${brand.wordmark}`}</title>
       <article className="blog-article">
         <Link className="blog-back" to={routes.blog + search}>
           <span className="icon blog-arrow" aria-hidden="true" />
