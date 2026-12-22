@@ -13,7 +13,7 @@ Modo Persuade. Quien busca consulta de psicología reconoce a Cristina de Armas,
 
 **THESIS** El retrato de Cristina presenta su consulta en una única pantalla.
 
-**OWN-WORLD** El fondo azul de estudio, la marca clara, el marfil del texto y el trazo naranja acompañan la foto original. El menú se despliega desde la cabecera en móvil.
+**OWN-WORLD** El fondo azul de estudio, la marca clara, el marfil del texto y el acento cálido de la paleta corporativa acompañan la foto original. El menú se despliega desde la cabecera en móvil.
 
 **STORY** La persona identifica a la psicóloga, lee que atiende online y en Madrid y encuentra cómo pedir cita.
 

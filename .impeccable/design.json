@@ -1,112 +1,142 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-20T12:55:05+00:00",
+  "generatedAt": "2026-12-22T22:03:54.769Z",
   "title": "Sistema de diseño de psicohabit.",
   "extensions": {
     "colorMeta": {
-      "naranja": {
-        "displayName": "Naranja",
+      "primary": {
+        "displayName": "Azul corporativo",
         "role": "primary",
-        "canonical": "#ffba73",
+        "canonical": "#2D4358",
         "tonalRamp": [
-          "oklch(15% 0.0333 65.8)",
-          "oklch(27% 0.0713 65.8)",
-          "oklch(38% 0.1010 65.8)",
-          "oklch(50% 0.1188 65.8)",
-          "oklch(62% 0.1188 65.8)",
-          "oklch(73% 0.1129 65.8)",
-          "oklch(84% 0.0891 65.8)",
-          "oklch(95% 0.0356 65.8)"
+          "oklch(15% 0.0128 248.0)",
+          "oklch(27% 0.0274 248.0)",
+          "oklch(38% 0.0388 248.0)",
+          "oklch(50% 0.0456 248.0)",
+          "oklch(62% 0.0456 248.0)",
+          "oklch(73% 0.0433 248.0)",
+          "oklch(84% 0.0342 248.0)",
+          "oklch(95% 0.0137 248.0)"
         ]
       },
-      "naranja-horizontal": {
-        "displayName": "Naranja horizontal",
-        "role": "primary",
-        "canonical": "#f5ad69",
-        "tonalRamp": [
-          "oklch(15% 0.0335 63.1)",
-          "oklch(27% 0.0718 63.1)",
-          "oklch(38% 0.1017 63.1)",
-          "oklch(50% 0.1197 63.1)",
-          "oklch(62% 0.1197 63.1)",
-          "oklch(73% 0.1137 63.1)",
-          "oklch(84% 0.0898 63.1)",
-          "oklch(95% 0.0359 63.1)"
-        ]
-      },
-      "marfil": {
+      "ivory": {
         "displayName": "Marfil",
         "role": "neutral",
-        "canonical": "#faf8f4",
+        "canonical": "#F3F0E7",
         "tonalRamp": [
-          "oklch(15% 0.0016 84.6)",
-          "oklch(27% 0.0034 84.6)",
-          "oklch(38% 0.0049 84.6)",
-          "oklch(50% 0.0057 84.6)",
-          "oklch(62% 0.0057 84.6)",
-          "oklch(73% 0.0054 84.6)",
-          "oklch(84% 0.0043 84.6)",
-          "oklch(95% 0.0017 84.6)"
+          "oklch(15% 0.0035 91.5)",
+          "oklch(27% 0.0074 91.5)",
+          "oklch(38% 0.0105 91.5)",
+          "oklch(50% 0.0124 91.5)",
+          "oklch(62% 0.0124 91.5)",
+          "oklch(73% 0.0118 91.5)",
+          "oklch(84% 0.0093 91.5)",
+          "oklch(95% 0.0037 91.5)"
         ]
       },
-      "marfil-horizontal": {
-        "displayName": "Marfil horizontal",
-        "role": "neutral",
-        "canonical": "#f5ecde",
+      "accent": {
+        "displayName": "Acento cálido",
+        "role": "accent",
+        "canonical": "#CFA47E",
         "tonalRamp": [
-          "oklch(15% 0.0059 79.1)",
-          "oklch(27% 0.0126 79.1)",
-          "oklch(38% 0.0178 79.1)",
-          "oklch(50% 0.0210 79.1)",
-          "oklch(62% 0.0210 79.1)",
-          "oklch(73% 0.0199 79.1)",
-          "oklch(84% 0.0157 79.1)",
-          "oklch(95% 0.0063 79.1)"
+          "oklch(15% 0.0203 62.8)",
+          "oklch(27% 0.0434 62.8)",
+          "oklch(38% 0.0615 62.8)",
+          "oklch(50% 0.0724 62.8)",
+          "oklch(62% 0.0724 62.8)",
+          "oklch(73% 0.0688 62.8)",
+          "oklch(84% 0.0543 62.8)",
+          "oklch(95% 0.0217 62.8)"
         ]
       },
-      "azul": {
-        "displayName": "Azul",
+      "deep-blue": {
+        "displayName": "Azul profundo",
         "role": "neutral",
-        "canonical": "#192d3a",
+        "canonical": "#172C3C",
         "tonalRamp": [
-          "oklch(15% 0.0099 238.2)",
-          "oklch(27% 0.0212 238.2)",
-          "oklch(38% 0.0300 238.2)",
-          "oklch(50% 0.0353 238.2)",
-          "oklch(62% 0.0353 238.2)",
-          "oklch(73% 0.0335 238.2)",
-          "oklch(84% 0.0264 238.2)",
-          "oklch(95% 0.0106 238.2)"
+          "oklch(15% 0.0112 242.8)",
+          "oklch(27% 0.0240 242.8)",
+          "oklch(38% 0.0341 242.8)",
+          "oklch(50% 0.0401 242.8)",
+          "oklch(62% 0.0401 242.8)",
+          "oklch(73% 0.0381 242.8)",
+          "oklch(84% 0.0301 242.8)",
+          "oklch(95% 0.0120 242.8)"
         ]
       },
-      "azul-horizontal": {
-        "displayName": "Azul horizontal",
+      "ink": {
+        "displayName": "Azul tinta",
         "role": "neutral",
-        "canonical": "#23323e",
+        "canonical": "#0F2239",
         "tonalRamp": [
-          "oklch(15% 0.0083 243.0)",
-          "oklch(27% 0.0177 243.0)",
-          "oklch(38% 0.0251 243.0)",
-          "oklch(50% 0.0295 243.0)",
-          "oklch(62% 0.0295 243.0)",
-          "oklch(73% 0.0280 243.0)",
-          "oklch(84% 0.0221 243.0)",
-          "oklch(95% 0.0088 243.0)"
+          "oklch(15% 0.0142 254.3)",
+          "oklch(27% 0.0304 254.3)",
+          "oklch(38% 0.0430 254.3)",
+          "oklch(50% 0.0506 254.3)",
+          "oklch(62% 0.0506 254.3)",
+          "oklch(73% 0.0481 254.3)",
+          "oklch(84% 0.0380 254.3)",
+          "oklch(95% 0.0152 254.3)"
         ]
       },
-      "azul-menu": {
-        "displayName": "Azul menu",
+      "slate-light": {
+        "displayName": "Azul pizarra",
         "role": "neutral",
-        "canonical": "#1b303e",
+        "canonical": "#526779",
         "tonalRamp": [
-          "oklch(15% 0.0104 238.9)",
-          "oklch(27% 0.0223 238.9)",
-          "oklch(38% 0.0315 238.9)",
-          "oklch(50% 0.0371 238.9)",
-          "oklch(62% 0.0371 238.9)",
-          "oklch(73% 0.0353 238.9)",
-          "oklch(84% 0.0278 238.9)",
-          "oklch(95% 0.0111 238.9)"
+          "oklch(15% 0.0107 244.5)",
+          "oklch(27% 0.0230 244.5)",
+          "oklch(38% 0.0326 244.5)",
+          "oklch(50% 0.0383 244.5)",
+          "oklch(62% 0.0383 244.5)",
+          "oklch(73% 0.0364 244.5)",
+          "oklch(84% 0.0287 244.5)",
+          "oklch(95% 0.0115 244.5)"
+        ]
+      },
+      "beige": {
+        "displayName": "Beige",
+        "role": "neutral",
+        "canonical": "#E5D8CC",
+        "tonalRamp": [
+          "oklch(15% 0.0061 65.3)",
+          "oklch(27% 0.0130 65.3)",
+          "oklch(38% 0.0184 65.3)",
+          "oklch(50% 0.0217 65.3)",
+          "oklch(62% 0.0217 65.3)",
+          "oklch(73% 0.0206 65.3)",
+          "oklch(84% 0.0163 65.3)",
+          "oklch(95% 0.0065 65.3)"
+        ]
+      },
+      "accent-dark": {
+        "displayName": "Acento oscuro",
+        "role": "accent",
+        "canonical": "#A67549",
+        "tonalRamp": [
+          "oklch(15% 0.0241 62.0)",
+          "oklch(27% 0.0516 62.0)",
+          "oklch(38% 0.0731 62.0)",
+          "oklch(50% 0.0859 62.0)",
+          "oklch(62% 0.0859 62.0)",
+          "oklch(73% 0.0816 62.0)",
+          "oklch(84% 0.0645 62.0)",
+          "oklch(95% 0.0258 62.0)"
+        ]
+      },
+      "muted": {
+        "displayName": "Gris azulado",
+        "role": "neutral",
+        "canonical": "#65717C",
+        "tonalRamp": [
+          "oklch(15% 0.0063 245.9)",
+          "oklch(27% 0.0135 245.9)",
+          "oklch(38% 0.0191 245.9)",
+          "oklch(50% 0.0225 245.9)",
+          "oklch(62% 0.0225 245.9)",
+          "oklch(73% 0.0214 245.9)",
+          "oklch(84% 0.0169 245.9)",
+          "oklch(95% 0.0068 245.9)"
         ]
       }
     },
@@ -148,8 +178,8 @@
       "kind": "button",
       "refersTo": "cita",
       "description": "Enlace principal de la portada.",
-      "html": "<div class=\"ds-muestra\"><a class=\"ds-cita\" href=\"/pedir-cita\">Pedir cita</a></div>",
-      "css": ".ds-muestra{--unit:min(1vw,max(0.565svh,3.5px));--accent:#ffba73;font:400 1rem/1.15 Jost,sans-serif;background:#192d3a;color:#faf8f4;padding:1rem}.ds-muestra a{color:inherit;text-decoration:none}.ds-muestra a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.ds-muestra .ds-cita{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:max(44px,10.6 * var(--unit));min-width:41.7%;padding-inline:1.25em;font-size:max(1.125rem,4.5 * var(--unit));font-weight:480;letter-spacing:.01em;color:var(--accent);border:max(1.5px,.4 * var(--unit)) solid var(--accent);border-radius:9999px;transition:background-color 200ms,color 200ms;}.ds-cita svg{width:1.3em;height:auto}.ds-cita:is(:hover,:active){background:var(--accent);color:#192d3a}"
+      "html": "<div class=\"ds-muestra\"><a class=\"ds-cita\" href=\"/pedir-cita\">Pedir cita<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.35\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12h17M14 6l6 6-6 6\"/></svg></a></div>",
+      "css": ".ds-muestra{--unit:min(1vw,max(0.565svh,3.5px));--accent:#CFA47E;font:400 1rem/1.15 Jost,sans-serif;background:#172C3C;color:#F3F0E7;padding:1rem}.ds-muestra a{color:inherit;text-decoration:none}.ds-muestra a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.ds-muestra .ds-cita{box-sizing:border-box;display:inline-flex;align-items:center;gap:1em;justify-content:center;min-height:max(44px,10.6 * var(--unit));min-width:41.7%;padding-inline:1.25em;font-size:max(1.125rem,4.5 * var(--unit));font-weight:480;letter-spacing:.01em;color:var(--accent);border:max(1.5px,.4 * var(--unit)) solid var(--accent);border-radius:9999px;transition:background-color 200ms,color 200ms;}.ds-cita svg{width:1.3em;height:auto}.ds-cita:is(:hover,:active){background:var(--accent);color:#0F2239}"
     },
     {
       "name": "Pedir cita en horizontal",
@@ -157,7 +187,7 @@
       "refersTo": "cita-horizontal",
       "description": "Enlace principal de la portada.",
       "html": "<div class=\"ds-muestra\"><a class=\"ds-cita\" href=\"/pedir-cita\">Pedir cita<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.35\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12h17M14 6l6 6-6 6\"/></svg></a></div>",
-      "css": ".ds-muestra{--unit:min(1vw,max(0.565svh,3.5px));--accent:#f5ad69;font:400 1rem/1.15 Jost,sans-serif;background:#23323e;color:#f5ecde;padding:1rem}.ds-muestra a{color:inherit;text-decoration:none}.ds-muestra a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.ds-muestra .ds-cita{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:max(44px,10.6 * var(--unit));min-width:41.7%;padding-inline:1.25em;font-size:max(1.125rem,4.5 * var(--unit));font-weight:480;letter-spacing:.01em;color:var(--accent);border:max(1.5px,.4 * var(--unit)) solid var(--accent);border-radius:9999px;transition:background-color 200ms,color 200ms;gap:1em;min-width:11.9vw;min-height:max(44px,3.4vw);border-width:max(1px,.13vw);font-size:max(.9375rem,1.28vw);font-weight:400;color:inherit}.ds-cita svg{width:1.3em;height:auto}.ds-cita:is(:hover,:active){background:var(--accent);color:#192d3a}"
+      "css": ".ds-muestra{--unit:min(1vw,max(0.565svh,3.5px));--accent:#CFA47E;font:400 1rem/1.15 Jost,sans-serif;background:#172C3C;color:#F3F0E7;padding:1rem}.ds-muestra a{color:inherit;text-decoration:none}.ds-muestra a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.ds-muestra .ds-cita{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:max(44px,10.6 * var(--unit));min-width:41.7%;padding-inline:1.25em;font-size:max(1.125rem,4.5 * var(--unit));font-weight:480;letter-spacing:.01em;color:var(--accent);border:max(1.5px,.4 * var(--unit)) solid var(--accent);border-radius:9999px;transition:background-color 200ms,color 200ms;gap:1em;min-width:11.9vw;min-height:max(44px,3.4vw);border-width:max(1px,.13vw);font-size:max(.9375rem,1.28vw);font-weight:400;color:inherit}.ds-cita svg{width:1.3em;height:auto}.ds-cita:is(:hover,:active){background:var(--accent);color:#0F2239}"
     },
     {
       "name": "Menú desplegado",
@@ -165,7 +195,7 @@
       "refersTo": "menu",
       "description": "Enlaces de la cabecera móvil.",
       "html": "<div class=\"ds-muestra\"><nav class=\"ds-menu\" aria-label=\"Navegación principal\"><a href=\"/\" aria-current=\"page\">Inicio</a><a href=\"/sobre\">Sobre mí</a><a href=\"/terapia-online\">Terapia online</a><a href=\"/consulta-en-madrid\">Consulta en Madrid</a></nav></div>",
-      "css": ".ds-muestra{--unit:min(1vw,max(0.565svh,3.5px));--accent:#ffba73;font:400 1rem/1.15 Jost,sans-serif;background:#192d3a;color:#faf8f4;padding:1rem}.ds-muestra a{color:inherit;text-decoration:none}.ds-muestra a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.ds-menu{display:grid;justify-items:start;padding:1rem 6.7vw 2rem;background:#1b303e;font-size:clamp(1.15rem,3.4vw,2rem)}.ds-menu a{padding:.6em 0}.ds-menu a:is([aria-current],:hover,:active){color:var(--accent)}"
+      "css": ".ds-muestra{--unit:min(1vw,max(0.565svh,3.5px));--accent:#CFA47E;font:400 1rem/1.15 Jost,sans-serif;background:#172C3C;color:#F3F0E7;padding:1rem}.ds-muestra a{color:inherit;text-decoration:none}.ds-muestra a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.ds-menu{display:grid;justify-items:start;padding:1rem 6.7vw 2rem;background:#172C3C;font-size:clamp(1.15rem,3.4vw,2rem)}.ds-menu a{padding:.6em 0}.ds-menu a:is([aria-current],:hover,:active){color:var(--accent)}.ds-menu a[aria-current]{text-decoration:underline;text-underline-offset:.3em}"
     },
     {
       "name": "Modalidades",
@@ -173,7 +203,7 @@
       "refersTo": "indicador-activo",
       "description": "Tres enlaces con un trazo más grueso en la modalidad seleccionada.",
       "html": "<div class=\"ds-muestra\"><div class=\"ds-opciones\"><a href=\"/\" aria-label=\"Consulta online y en Madrid\" aria-current=\"page\"></a><a href=\"/terapia-online\" aria-label=\"Terapia online\"></a><a href=\"/consulta-en-madrid\" aria-label=\"Consulta en Madrid\"></a></div></div>",
-      "css": ".ds-muestra{--unit:min(1vw,max(0.565svh,3.5px));--accent:#ffba73;font:400 1rem/1.15 Jost,sans-serif;background:#192d3a;color:#faf8f4;padding:1rem}.ds-muestra a{color:inherit;text-decoration:none}.ds-muestra a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.ds-opciones a{display:grid;place-items:center;width:max(44px,6.9 * var(--unit));height:max(24px,6.9 * var(--unit))}.ds-opciones a::before{content:\"\";height:66%;width:max(2px,.4 * var(--unit));border-radius:999px;background:currentColor}.ds-opciones a:is(:hover,:active){color:inherit}.ds-opciones a[aria-current]::before{height:76%;width:max(4px,.9 * var(--unit));background:var(--accent)}"
+      "css": ".ds-muestra{--unit:min(1vw,max(0.565svh,3.5px));--accent:#CFA47E;font:400 1rem/1.15 Jost,sans-serif;background:#172C3C;color:#F3F0E7;padding:1rem}.ds-muestra a{color:inherit;text-decoration:none}.ds-muestra a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.ds-opciones a{display:grid;place-items:center;width:max(44px,6.9 * var(--unit));height:max(24px,6.9 * var(--unit))}.ds-opciones a::before{content:\"\";height:66%;width:max(2px,.4 * var(--unit));border-radius:999px;background:currentColor}.ds-opciones a:is(:hover,:active){color:inherit}.ds-opciones a[aria-current]::before{height:76%;width:max(4px,.9 * var(--unit));background:var(--accent)}"
     },
     {
       "name": "Descubre mi enfoque",
@@ -181,7 +211,7 @@
       "refersTo": "enfoque",
       "description": "Enlace secundario bajo «Pedir cita».",
       "html": "<div class=\"ds-muestra\"><a class=\"ds-enfoque\" href=\"/sobre\">Descubre mi enfoque<span><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.35\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12h17M14 6l6 6-6 6\"/></svg></span></a></div>",
-      "css": ".ds-muestra{--unit:min(1vw,max(0.565svh,3.5px));--accent:#ffba73;font:400 1rem/1.15 Jost,sans-serif;background:#192d3a;color:#faf8f4;padding:1rem}.ds-muestra a{color:inherit;text-decoration:none}.ds-muestra a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.ds-enfoque{display:inline-flex;align-items:center;font-weight:440;gap:1.2em;letter-spacing:.002em;font-size:max(.9375rem,3.35 * var(--unit));min-height:44px}.ds-enfoque::before{content:\"\";width:2.45em;height:max(1.5px,.1em);background:currentColor}.ds-enfoque span{box-sizing:border-box;display:grid;place-items:center;width:1.65em;aspect-ratio:1;border:max(1px,.08em) solid;border-radius:50%}.ds-enfoque svg{width:70%;height:auto;rotate:90deg}.ds-enfoque:is(:hover,:active){color:var(--accent)}"
+      "css": ".ds-muestra{--unit:min(1vw,max(0.565svh,3.5px));--accent:#CFA47E;font:400 1rem/1.15 Jost,sans-serif;background:#172C3C;color:#F3F0E7;padding:1rem}.ds-muestra a{color:inherit;text-decoration:none}.ds-muestra a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.ds-enfoque{display:inline-flex;align-items:center;font-weight:440;gap:1.2em;letter-spacing:.002em;font-size:max(.9375rem,3.35 * var(--unit));min-height:44px}.ds-enfoque::before{content:\"\";width:2.45em;height:max(1.5px,.1em);background:currentColor}.ds-enfoque span{box-sizing:border-box;display:grid;place-items:center;width:1.65em;aspect-ratio:1;border:max(1px,.08em) solid;border-radius:50%}.ds-enfoque svg{width:70%;height:auto;rotate:90deg}.ds-enfoque:is(:hover,:active){color:var(--accent)}"
     }
   ],
   "narrative": {
@@ -190,7 +220,7 @@
     "keyCharacteristics": [
       "Retrato original de Cristina a gran escala.",
       "Jost variable con una jerarquía marcada por el tamaño.",
-      "Trazos finos de color naranja para señalar acciones y selección."
+      "Acentos cálidos en la portada y en el pie de página."
     ],
     "rules": [],
     "dos": [

@@ -2,13 +2,15 @@
 name: "psicohabit."
 description: "Portada de Cristina de Armas, psicóloga sanitaria."
 colors:
-  naranja: "#ffba73"
-  naranja-horizontal: "#f5ad69"
-  marfil: "#faf8f4"
-  marfil-horizontal: "#f5ecde"
-  azul: "#192d3a"
-  azul-horizontal: "#23323e"
-  azul-menu: "#1b303e"
+  primary: "#2D4358"
+  ivory: "#F3F0E7"
+  accent: "#CFA47E"
+  deep-blue: "#172C3C"
+  ink: "#0F2239"
+  slate-light: "#526779"
+  beige: "#E5D8CC"
+  accent-dark: "#A67549"
+  muted: "#65717C"
 typography:
   nombre:
     fontFamily: "Jost, sans-serif"
@@ -34,23 +36,23 @@ spacing:
   enlaces: "clamp(1rem, 3.5vw, 4rem)"
 components:
   cita:
-    textColor: "{colors.naranja}"
+    textColor: "{colors.accent}"
     padding: "0 1.25em"
   cita-horizontal:
-    textColor: "{colors.marfil-horizontal}"
+    textColor: "{colors.ivory}"
     padding: "0 1.25em"
   cita-hover:
-    backgroundColor: "{colors.naranja}"
-    textColor: "{colors.azul}"
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.ink}"
   menu:
-    backgroundColor: "{colors.azul-menu}"
-    textColor: "{colors.marfil}"
+    backgroundColor: "{colors.deep-blue}"
+    textColor: "{colors.ivory}"
     padding: "1rem 6.7vw 2rem"
   indicador-activo:
-    backgroundColor: "{colors.naranja}"
+    backgroundColor: "{colors.accent}"
     rounded: "{rounded.indicador}"
   enfoque:
-    textColor: "{colors.marfil}"
+    textColor: "{colors.ivory}"
 ---
 
 # Sistema de diseño de psicohabit.
@@ -65,13 +67,15 @@ El nombre encabeza la lectura. Le siguen la profesión, las modalidades de consu
 
 - Retrato original de Cristina a gran escala.
 - Jost variable con una jerarquía marcada por el tamaño.
-- Trazos finos de color naranja para señalar acciones y selección.
+- Acentos cálidos en la portada y en el pie de página.
 
 ## Colors
 
-El azul sirve de base a las fotografías de fondo. Con la navegación en fila, el marfil y el naranja adoptan sus variantes más cálidas. El azul del menú da opacidad al desplegable.
+La paleta se define en `src/index.css`. El marfil es el fondo general y el azul tinta es el color del texto. El azul corporativo identifica las acciones sobre fondo claro y sirve de fondo al panel de contacto. El azul profundo cubre el pie de página y el menú desplegable de la portada.
 
-Para ajustar el contraste sin editar las fotos, la portada superpone un degradado a cada fondo. El móvil usa `#14263166`, `#0e222db3` y `#172c3880`. El escritorio usa `#24242655`, `#37333244` y `#1c1d2126`.
+Sobre fondos oscuros, usa marfil para el texto, beige para el texto secundario y el acento cálido para acciones, indicadores y foco. En las zonas claras, el azul pizarra identifica el texto secundario, el gris azulado delimita los campos y el acento oscuro marca separadores.
+
+Los degradados de la portada usan los azules de la paleta. Los fondos fotográficos de Terapia, Blog y Contacto incorporan veladuras de marfil.
 
 ## Typography
 
@@ -105,14 +109,14 @@ Un degradado oscurece el fondo. En vertical, la máscara del retrato lo difumina
 
 ## Shapes
 
-«Pedir cita» tiene contorno naranja y extremos redondos. Los indicadores de modalidad son trazos verticales redondeados. El activo es más alto y grueso.
+«Pedir cita» tiene extremos redondos y un contorno en el color de acción de la página. Los indicadores de modalidad son trazos verticales redondeados. El activo es más alto y grueso.
 
 ## Components
 
-- **Navegación.** En móvil, el menú marca la ruta actual en naranja. En la navegación en fila, una línea naranja subraya el enlace activo.
-- **Pedir cita.** En horizontal incluye una flecha hacia la derecha. Al pasar el puntero, el fondo se rellena de naranja y el texto cambia a azul en 200 ms.
+- **Navegación.** El menú subraya la ruta actual con el color de acción.
+- **Pedir cita.** Incluye una flecha hacia la derecha. Al pasar el puntero, el fondo se rellena con el color de acción y el texto cambia en 200 ms. En la portada combina el acento cálido con texto azul tinta. En las páginas claras combina el azul corporativo con texto marfil.
 - **Descubre mi enfoque.** En horizontal se sitúa abajo a la izquierda. Una línea precede al enlace y una flecha hacia abajo dentro de un círculo lo cierra.
-- **Foco de teclado.** Un contorno naranja de 2px rodea el control con una separación de 4px.
+- **Foco de teclado.** Un contorno de 2px usa el color de acción de la superficie y rodea el control con una separación de 4px.
 
 ## Do's and Don'ts
 

@@ -19,7 +19,7 @@
 
 .page-action:hover {
   background: var(--accent);
-  color: var(--surface);
+  color: var(--on-accent);
 }
 
 @media (min-width: 35rem) and (min-aspect-ratio: 6/5) {
@@ -29,7 +29,6 @@
     border-width: max(1px, 0.13vw);
     font-size: var(--page-body-size, max(0.9375rem, 1.28vw));
     font-weight: 400;
-    color: inherit;
   }
 
   .page-action-arrow {

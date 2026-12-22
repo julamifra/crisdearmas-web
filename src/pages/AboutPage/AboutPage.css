@@ -26,13 +26,14 @@
   line-height: 1.25;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  color: var(--color-primary);
 }
 
 .about-label::before {
   content: '';
   width: 1.6rem;
   height: 1px;
-  background: currentColor;
+  background: var(--color-accent-dark);
 }
 
 .about-copy h1 {

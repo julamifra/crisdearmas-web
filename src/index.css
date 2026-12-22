@@ -1,1 +1,22 @@
 @import "tailwindcss";
+
+:root {
+  --color-primary: #2D4358;
+  --color-ivory: #F3F0E7;
+  --color-accent: #CFA47E;
+
+  --color-deep-blue: #172C3C;
+  --color-ink: #0F2239;
+  --color-slate-light: #526779;
+  --color-beige: #E5D8CC;
+  --color-accent-dark: #A67549;
+  --color-muted: #65717C;
+
+  --color-footer: var(--color-deep-blue);
+  --color-background: var(--color-ivory);
+  --color-text: var(--color-ink);
+  --color-text-inverse: var(--color-ivory);
+
+  background-color: var(--color-background);
+  color: var(--color-text);
+}

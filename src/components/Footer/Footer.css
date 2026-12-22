@@ -1,12 +1,10 @@
 .site-footer {
   --footer-scale: 0.9;
-  --surface: #123547;
-  --accent: #ff9f66;
-  --footer-rule: color-mix(in srgb, currentColor 68%, transparent);
-  color: #faf2e6;
-  background:
-    linear-gradient(#103548bf, #103548bf),
-    var(--surface) url('/images/home/home-background-desktop.webp') center / cover;
+  --accent: var(--color-accent);
+  --on-accent: var(--color-text);
+  --footer-rule: var(--color-muted);
+  color: var(--color-text-inverse);
+  background-color: var(--color-footer);
   font-size: max(0.9375rem, calc(clamp(1rem, 1.15vw, 1.125rem) * var(--footer-scale)));
   line-height: 1.22;
 }
@@ -26,7 +24,7 @@
 
 .footer-heading {
   margin-bottom: 0.65em;
-  color: var(--site-orange);
+  color: var(--accent);
   font-size: max(0.75rem, calc(clamp(0.8125rem, 1vw, 1rem) * var(--footer-scale)));
   font-weight: 500;
   letter-spacing: 0.19em;
@@ -73,7 +71,7 @@
 
 .footer-contact-link:hover {
   background-color: var(--accent);
-  color: var(--surface);
+  color: var(--on-accent);
 }
 
 .footer-social-link .icon {

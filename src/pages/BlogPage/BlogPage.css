@@ -1,11 +1,10 @@
 .blog-page {
-  --blog-paper: #f7ede5;
-  --blog-copper: #bd8054;
-  --blog-muted: #645348;
   --blog-background: url('/images/blog/blog-background-mobile.webp');
   padding-inline: 6.7vw;
-  background-color: var(--blog-paper);
-  background-image: linear-gradient(transparent 65%, var(--blog-paper)), var(--blog-background);
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--surface) 65%, transparent) 65%, var(--surface)),
+    var(--blog-background);
   background-position: top center;
   background-repeat: no-repeat;
   background-size: 100% max(100svh, 36rem), 100% auto;
@@ -59,7 +58,7 @@
   aspect-ratio: 8 / 5;
   object-fit: cover;
   object-position: right bottom;
-  background-color: var(--surface);
+  background-color: var(--color-beige);
 }
 
 .blog-category {
@@ -80,7 +79,7 @@
 .blog-feature .blog-category::before {
   width: 1.75rem;
   height: 1px;
-  background-color: var(--blog-copper);
+  background-color: var(--color-accent-dark);
   content: '';
 }
 
@@ -104,12 +103,7 @@
   min-height: 44px;
   margin-top: 1.5rem;
   padding-inline: 1.2em;
-  border: 1px solid var(--accent);
-  color: inherit;
-}
-
-.blog-feature .blog-read:hover {
-  color: var(--surface);
+  border-width: 1px;
 }
 
 .blog-read .page-action-arrow {
@@ -129,7 +123,7 @@
 
 .blog-list {
   max-width: 46rem;
-  border-top: 1px solid color-mix(in srgb, var(--blog-copper) 55%, transparent);
+  border-top: 1px solid var(--color-beige);
 }
 
 .blog-list-link {
@@ -138,7 +132,7 @@
   align-items: center;
   gap: 1rem;
   padding-block: 0.9rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--blog-copper) 55%, transparent);
+  border-bottom: 1px solid var(--color-beige);
 }
 
 .blog-list-link h3 {
@@ -170,7 +164,7 @@
 
 .blog-sample {
   margin-top: 1.25rem;
-  color: var(--blog-muted);
+  color: var(--color-slate-light);
   font-size: var(--page-small-size);
 }
 
