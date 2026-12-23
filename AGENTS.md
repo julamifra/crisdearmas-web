@@ -1,6 +1,6 @@
 # Cris Web
 
-Web estática con React, Vite, Tailwind CSS y React Router. El alojamiento previsto es Hostinger y la integración con Supabase queda para una fase posterior.
+Frontend con React, Vite, Tailwind CSS y React Router alojado en Hostinger. Supabase aloja la base de datos y la autenticación del panel de administración.
 
 ## Estructura del proyecto
 
@@ -59,3 +59,9 @@ Usa Jost como fuente del sitio web, en su versión variable `Jost-VariableFont_w
 - Usa Node.js 24 para desarrollo local. Ejecuta `npm ci` para instalar dependencias y `npm run dev` para arrancar Vite.
 - Ejecuta `npm run build` para generar `dist/` y `npm run preview` para revisar la compilación localmente.
 - En Hostinger se publica el contenido de `dist/` en `public_html/`, incluido `.htaccess`.
+
+## Supabase
+
+- Usa `supabase/` como fuente de verdad. Registra el esquema y los permisos en `migrations/`, los ajustes de Auth en `config.jsonc`, las Edge Functions en `functions/` y las operaciones de alta o mantenimiento reproducibles en `scripts/`.
+- Si aplicas una migración mediante el MCP, guarda el mismo SQL y la misma versión en el repositorio. Registra en `supabase/README.md` las operaciones de aprovisionamiento ejecutadas y cómo repetirlas en otro proyecto.
+- Recibe la referencia, el dominio y las credenciales del entorno de destino. Guarda las claves privadas, las identidades reales y las copias de seguridad fuera de Git.

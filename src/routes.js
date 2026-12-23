@@ -9,6 +9,7 @@ export const routes = {
   cookies: '/cookies',
   legalNotice: '/aviso-legal',
   privacyPolicy: '/politica-de-privacidad',
+  admin: '/admin',
 }
 
 export const mainNavigation = ['home', 'about', 'therapy', 'professionals', 'blog', 'contact']

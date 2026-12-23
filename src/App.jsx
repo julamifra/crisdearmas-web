@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router'
 import PageLayout from './components/PageLayout/PageLayout.jsx'
 import HomePage from './pages/HomePage/HomePage.jsx'
@@ -11,9 +12,12 @@ import LegalPage from './pages/LegalPage/LegalPage.jsx'
 import NotFoundPage from './pages/NotFoundPage/NotFoundPage.jsx'
 import { consultationRoutes, legalNavigation, routes } from './routes.js'
 
+const AdminPage = lazy(() => import('./pages/AdminPage/AdminPage.jsx'))
+
 export default function App() {
   return (
     <Routes>
+      <Route path={routes.admin} element={<Suspense><AdminPage /></Suspense>} />
       <Route element={<PageLayout />}>
         <Route index element={<HomePage />} />
         <Route path={routes.about} element={<AboutPage />} />

@@ -1,0 +1,60 @@
+name: Deploy Supabase
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'supabase/config.jsonc'
+      - 'supabase/migrations/**'
+      - 'supabase/functions/**'
+      - '.github/workflows/supabase-deploy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supabase-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: supabase-production
+    env:
+      SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+      CRIS_WEB_SITE_URL: ${{ vars.CRIS_WEB_SITE_URL }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
+        with:
+          version: '3.8.0'
+
+      - name: Validate Supabase configuration
+        run: supabase config validate --resolve-env
+
+      - name: Deploy database migrations
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          if [[ ! "$SUPABASE_PROJECT_REF" =~ ^[a-z]{20}$ ]]; then
+            echo '::error::Set SUPABASE_PROJECT_REF to the Supabase project reference.'
+            exit 1
+          fi
+          if [[ -z "$SUPABASE_ACCESS_TOKEN" ]]; then
+            echo '::error::Set SUPABASE_ACCESS_TOKEN in the deployment environment.'
+            exit 1
+          fi
+          supabase db push --remote="$SUPABASE_PROJECT_REF" --yes
+
+      - name: Deploy Edge Functions
+        if: hashFiles('supabase/functions/*/index.ts') != ''
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: supabase functions deploy --remote="$SUPABASE_PROJECT_REF" --use-api --yes

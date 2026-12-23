@@ -1,0 +1,36 @@
+{
+  "project_id": "crisdearmas-web",
+  "db": {
+    "major_version": 17,
+    "seed": {
+      "enabled": false
+    }
+  },
+  "auth": {
+    "enabled": true,
+    "site_url": "http://localhost:5173",
+    "additional_redirect_urls": ["http://localhost:5173/admin"],
+    "enable_signup": false,
+    "enable_anonymous_sign_ins": false,
+    "minimum_password_length": 12,
+    "email": {
+      "enabled": true,
+      "secure_password_change": true
+    },
+    "mfa": {
+      "totp": {
+        "enroll_enabled": true,
+        "verify_enabled": true
+      }
+    }
+  },
+  "remotes": {
+    "production": {
+      "project_id": "env(SUPABASE_PROJECT_REF)",
+      "auth": {
+        "site_url": "env(CRIS_WEB_SITE_URL)",
+        "additional_redirect_urls": []
+      }
+    }
+  }
+}
