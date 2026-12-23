@@ -29,7 +29,13 @@ export const adminCopy = {
     verify: 'Verificar código',
     verifying: 'Verificando…',
     verificationError: 'No se pudo verificar el código. Prueba con un código nuevo.',
-    authorized: 'Sesión iniciada.',
+    sectionNavigation: 'Secciones de administración',
+    backToAdmin: 'Volver a Administración',
+    sectionPending: 'Sección en preparación.',
+    sections: {
+      blog: { name: 'Blog', description: 'Crea, edita y elimina artículos del blog.' },
+      bookings: { name: 'Reservas', description: 'Gestiona las citas y la disponibilidad de la consulta.' },
+    },
   },
   en: {
     title: 'Administration',
@@ -61,6 +67,12 @@ export const adminCopy = {
     verify: 'Verify code',
     verifying: 'Verifying…',
     verificationError: 'Unable to verify that code. Try with a new one.',
-    authorized: 'Signed in.',
+    sectionNavigation: 'Administration sections',
+    backToAdmin: 'Back to Administration',
+    sectionPending: 'This section is in development.',
+    sections: {
+      blog: { name: 'Blog', description: 'Create, edit and delete blog posts.' },
+      bookings: { name: 'Bookings', description: 'Manage appointments and consultation availability.' },
+    },
   },
 }

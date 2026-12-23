@@ -17,7 +17,7 @@ const AdminPage = lazy(() => import('./pages/AdminPage/AdminPage.jsx'))
 export default function App() {
   return (
     <Routes>
-      <Route path={routes.admin} element={<Suspense><AdminPage /></Suspense>} />
+      <Route path={`${routes.admin}/*`} element={<Suspense><AdminPage /></Suspense>} />
       <Route element={<PageLayout />}>
         <Route index element={<HomePage />} />
         <Route path={routes.about} element={<AboutPage />} />

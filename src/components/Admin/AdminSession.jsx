@@ -1,11 +1,10 @@
 import { useState } from 'react'
+import { AdminAccessPanel, AdminWorkspace } from './AdminLayout.jsx'
 import AdminMfaForm from './AdminMfaForm.jsx'
 import useAdminAccess from './useAdminAccess.js'
 
 function AdminAccessStatus({ access, auth, copy, onRetry }) {
   switch (access?.status) {
-    case 'authorized':
-      return <p role="status">{copy.authorized}</p>
     case 'denied':
       return <p className="admin-error" role="alert">{copy.denied}</p>
     case 'mfa_required':
@@ -22,7 +21,7 @@ function AdminAccessStatus({ access, auth, copy, onRetry }) {
   }
 }
 
-export default function AdminSession({ client, accessToken, copy }) {
+export default function AdminSession({ client, accessToken, copy, children }) {
   const { access, retry } = useAdminAccess(client, accessToken)
   const [signingOut, setSigningOut] = useState(false)
   const [signOutFailed, setSignOutFailed] = useState(false)
@@ -41,15 +40,23 @@ export default function AdminSession({ client, accessToken, copy }) {
     }
   }
 
+  const sessionActions = (
+    <div className="admin-session-actions">
+      <button className="admin-secondary" type="button" onClick={signOut} disabled={signingOut}>
+        {signingOut ? copy.signingOut : copy.signOut}
+      </button>
+      {signOutFailed && <p className="admin-error" role="alert">{copy.signOutError}</p>}
+    </div>
+  )
+
+  if (access?.status === 'authorized') {
+    return <AdminWorkspace sessionActions={sessionActions}>{children}</AdminWorkspace>
+  }
+
   return (
-    <>
+    <AdminAccessPanel title={copy.title}>
       <AdminAccessStatus access={access} auth={auth} copy={copy} onRetry={retry} />
-      <div className="admin-session-actions">
-        <button className="admin-secondary" type="button" onClick={signOut} disabled={signingOut}>
-          {signingOut ? copy.signingOut : copy.signOut}
-        </button>
-        {signOutFailed && <p className="admin-error" role="alert">{copy.signOutError}</p>}
-      </div>
-    </>
+      {sessionActions}
+    </AdminAccessPanel>
   )
 }

@@ -12,6 +12,11 @@ export const routes = {
   admin: '/admin',
 }
 
+export const adminSections = {
+  blog: 'blog',
+  bookings: 'reservas',
+}
+
 export const mainNavigation = ['home', 'about', 'therapy', 'professionals', 'blog', 'contact']
 export const legalNavigation = ['legalNotice', 'privacyPolicy', 'cookies']
 
