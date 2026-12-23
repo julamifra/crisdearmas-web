@@ -1,10 +1,10 @@
 import { useSearchParams } from 'react-router'
-import AdminAuth from '../../components/Admin/AdminAuth.jsx'
-import { AdminAccessPanel } from '../../components/Admin/AdminLayout.jsx'
+import AdminAuth from './Auth/AdminAuth.jsx'
+import { AdminAccessPanel } from './Layout/AdminLayout.jsx'
 import { brand } from '../../data/site.js'
 import { adminClient } from './adminClient.js'
 import { adminCopy } from './adminCopy.js'
-import AdminContent from './AdminContent.jsx'
+import AdminRoutes from './AdminRoutes.jsx'
 import './AdminPage.css'
 
 export default function AdminPage() {
@@ -19,7 +19,7 @@ export default function AdminPage() {
       <meta name="robots" content="noindex, nofollow" />
       {adminClient ? (
         <AdminAuth client={adminClient} copy={copy}>
-          <AdminContent copy={copy} suffix={suffix} />
+          <AdminRoutes copy={copy} language={language} suffix={suffix} />
         </AdminAuth>
       ) : (
         <AdminAccessPanel title={copy.title}>

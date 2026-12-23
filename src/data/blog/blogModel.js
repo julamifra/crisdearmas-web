@@ -35,9 +35,9 @@ export function slugFromTitle(value) {
     .replace(/^-|-$/g, '')
 }
 
-export function articlePath(article, language) {
+export function articlePath(slug, language) {
   const suffix = language === 'en' ? '?lang=en' : ''
-  return `${routes.blog}/${article[language].slug}${suffix}`
+  return `${routes.blog}/${slug}${suffix}`
 }
 
 export function linkAddress(value) {

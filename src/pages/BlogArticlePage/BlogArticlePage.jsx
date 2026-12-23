@@ -1,12 +1,14 @@
 import { Link, Navigate, useOutletContext, useParams } from 'react-router'
 import BlogArticle from '../../components/BlogArticle/BlogArticle.jsx'
-import BlogArticleMetadata from '../../components/BlogArticle/BlogArticleMetadata.jsx'
+import BlogPageFrame from '../../components/BlogPageFrame/BlogPageFrame.jsx'
+import BlogArticleMetadata from './BlogArticleMetadata.jsx'
 import { blogCopy } from '../../data/blog/blogCopy.js'
 import { articlePath } from '../../data/blog/blogModel.js'
-import { publishedPostFor, useBlogPosts } from '../../data/blog/blogStore.js'
+import { publishedPostFor } from '../../data/blog/blogRecords.js'
+import { useBlogPosts } from '../../data/blog/blogStore.js'
 import { routes } from '../../routes.js'
 import NotFoundPage from '../NotFoundPage/NotFoundPage.jsx'
-import './BlogPage.css'
+import './BlogArticlePage.css'
 
 export default function BlogArticlePage() {
   const { language, suffix } = useOutletContext()
@@ -18,10 +20,10 @@ export default function BlogArticlePage() {
   if (!record) return <NotFoundPage />
 
   const { content, publishedAt, modifiedAt } = record.published
-  if (content[language].slug !== slug) return <Navigate to={articlePath(content, language)} replace />
+  if (content[language].slug !== slug) return <Navigate to={articlePath(content[language].slug, language)} replace />
 
   return (
-    <div className="page-content page-centered blog-page">
+    <BlogPageFrame>
       <BlogArticleMetadata article={content} language={language} publishedAt={publishedAt} modifiedAt={modifiedAt} />
       <BlogArticle article={content} language={language} publishedAt={publishedAt} modifiedAt={modifiedAt} sample={record.sample}>
         <Link className="blog-back" to={routes.blog + suffix}>
@@ -29,6 +31,6 @@ export default function BlogArticlePage() {
           {copy.back}
         </Link>
       </BlogArticle>
-    </div>
+    </BlogPageFrame>
   )
 }

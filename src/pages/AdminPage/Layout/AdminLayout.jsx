@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router'
-import { brand } from '../../data/site.js'
-import { routes } from '../../routes.js'
+import { brand } from '../../../data/site.js'
+import { routes } from '../../../routes.js'
 
 function AdminHomeLink({ logo }) {
   const [params] = useSearchParams()

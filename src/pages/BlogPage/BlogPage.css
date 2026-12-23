@@ -1,16 +1,3 @@
-.blog-page {
-  --blog-background: url('/images/blog/blog-background-mobile.webp');
-  padding-inline: 6.7vw;
-  background-color: var(--surface);
-  background-image:
-    linear-gradient(color-mix(in srgb, var(--surface) 65%, transparent) 65%, var(--surface)),
-    var(--blog-background);
-  background-position: top center;
-  background-repeat: no-repeat;
-  background-size: 100% max(100svh, 36rem), 100% auto;
-  line-height: 1.4;
-}
-
 .blog-layout {
   width: min(100%, 76rem);
   margin-inline: auto;
@@ -139,41 +126,15 @@
   text-wrap: pretty;
 }
 
-.blog-list-link:is(:hover, :focus-visible) h3,
-.blog-back:is(:hover, :focus-visible) {
+.blog-list-link:is(:hover, :focus-visible) h3 {
   text-decoration: underline;
   text-decoration-color: var(--accent);
   text-underline-offset: 0.2em;
 }
 
-.blog-arrow {
-  --icon: url('/icons/icon-arrow-right.svg');
-  flex: none;
-  width: 1.2rem;
-  color: var(--accent);
-}
-
-.blog-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  margin-bottom: 1rem;
-}
-
-.blog-back .blog-arrow {
-  --icon: url('/icons/icon-arrow-left.svg');
-}
-
 @media (max-width: 40rem) {
   .blog-heading {
     display: grid;
-  }
-}
-
-@media (min-width: 48rem) {
-  .blog-page {
-    --blog-background: url('/images/blog/blog-background-desktop.webp');
   }
 }
 

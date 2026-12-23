@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react'
-import { imageAddress } from '../../../data/blog/blogModel.js'
+import { useEffect, useRef, useState } from 'react'
+import { imageAddress } from '../../../../data/blog/blogModel.js'
 import BlogField from './BlogField.jsx'
 
 const maxCoverSize = 1_500_000
@@ -7,9 +7,16 @@ const maxCoverSize = 1_500_000
 export default function BlogCoverField({ image, onChange, onImageError, copy }) {
   const [fileError, setFileError] = useState(false)
   const [brokenImage, setBrokenImage] = useState('')
-  const imageField = useRef(null)
+  const pendingReader = useRef(null)
   const source = imageAddress(image)
   const broken = Boolean(image && (!source || image === brokenImage))
+
+  useEffect(() => () => pendingReader.current?.abort(), [])
+
+  function cancelPendingRead() {
+    pendingReader.current?.abort()
+    pendingReader.current = null
+  }
 
   function changeImage(value) {
     onImageError(false)
@@ -21,18 +28,24 @@ export default function BlogCoverField({ image, onChange, onImageError, copy }) 
     const file = event.target.files?.[0]
     event.target.value = ''
     if (!file) return
+    cancelPendingRead()
     if (file.size > maxCoverSize || !/^image\/(jpeg|png|webp|gif|avif)$/.test(file.type)) {
       setFileError(true)
       return
     }
     const reader = new FileReader()
     reader.onload = () => {
-      if (reader !== imageField.current) return
+      if (reader !== pendingReader.current) return
+      pendingReader.current = null
       setFileError(false)
       changeImage(reader.result)
     }
-    reader.onerror = () => setFileError(true)
-    imageField.current = reader
+    reader.onerror = () => {
+      if (reader !== pendingReader.current) return
+      pendingReader.current = null
+      setFileError(true)
+    }
+    pendingReader.current = reader
     reader.readAsDataURL(file)
   }
 
@@ -45,7 +58,7 @@ export default function BlogCoverField({ image, onChange, onImageError, copy }) 
       </div>
       <BlogField label={copy.coverUrl}>
         <input value={image.startsWith('data:') ? '' : image} onChange={event => {
-          imageField.current = null
+          cancelPendingRead()
           setFileError(false)
           changeImage(event.target.value)
         }} />

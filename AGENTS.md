@@ -20,6 +20,9 @@ Frontend con React, Vite, Tailwind CSS y React Router alojado en Hostinger. Supa
 | `src/pages/HomePage/` | Portada (`/`) y variantes de consulta (`/terapia-online` y `/consulta-en-madrid`). |
 | `src/pages/AboutPage/` | Página «Sobre mí» (`/sobre`). |
 | `src/pages/AppointmentPage/` | Página para pedir cita (`/pedir-cita`). |
+| `src/pages/BlogPage/` y `src/pages/BlogArticlePage/` | Listado público del blog y detalle del artículo. |
+| `src/pages/AdminPage/` | Rutas del panel. `Auth/` concentra el acceso y `Blog/Editor/` contiene la edición bilingüe y el guardado. |
+| `src/data/blog/` | Modelo de artículos, publicaciones y persistencia local compartidos entre el blog y el panel. |
 | `src/pages/NotFoundPage/` | Página para rutas desconocidas (`*`). |
 | `src/index.css` | Hoja de estilos global que carga Tailwind CSS. |
 | `public/images/` | Imágenes públicas organizadas por página. El retrato de portada está en `public/images/home/home-cristina.webp`. |

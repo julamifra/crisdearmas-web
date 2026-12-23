@@ -5,7 +5,7 @@ import { routes } from '../../routes.js'
 export default function BlogArticleMetadata({ article, language, publishedAt, modifiedAt }) {
   const content = article[language]
   const origin = import.meta.env.VITE_SITE_URL || window.location.origin
-  const canonical = new URL(articlePath(article, language), origin).href
+  const canonical = new URL(articlePath(content.slug, language), origin).href
   const description = content.description || content.summary
   const title = content.seoTitle || content.title + ' | ' + brand.wordmark
   const source = imageAddress(article.image)
@@ -40,7 +40,7 @@ export default function BlogArticleMetadata({ article, language, publishedAt, mo
       {image && content.imageAlt && <meta property="og:image:alt" content={content.imageAlt} />}
       <link rel="canonical" href={canonical} />
       {blogLanguages.map(locale => (
-        <link key={locale} rel="alternate" hrefLang={locale} href={new URL(articlePath(article, locale), origin).href} />
+        <link key={locale} rel="alternate" hrefLang={locale} href={new URL(articlePath(article[locale].slug, locale), origin).href} />
       ))}
       <script type="application/ld+json">{JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>
     </>

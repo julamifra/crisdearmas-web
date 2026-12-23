@@ -10,7 +10,7 @@ export default function Header({ t, suffix, logoSrc, language, onLanguageChange 
   const menuButton = useRef(null)
 
   function closeMenu() {
-    if (menuOpen) menuButton.current.focus()
+    if (menuOpen) menuButton.current?.focus()
     setMenuOpen(false)
   }
 
@@ -34,7 +34,7 @@ export default function Header({ t, suffix, logoSrc, language, onLanguageChange 
         aria-label={menuOpen ? t.close : t.open}
         aria-expanded={menuOpen}
         aria-controls="site-navigation"
-        onClick={() => setMenuOpen(!menuOpen)}
+        onClick={() => setMenuOpen(open => !open)}
       >
         <span className={menuOpen ? 'icon close-icon' : 'icon menu-icon'} />
       </button>

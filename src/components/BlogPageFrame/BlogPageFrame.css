@@ -1,0 +1,25 @@
+.blog-page {
+  --blog-background: url('/images/blog/blog-background-mobile.webp');
+  padding-inline: 6.7vw;
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--surface) 65%, transparent) 65%, var(--surface)),
+    var(--blog-background);
+  background-position: top center;
+  background-repeat: no-repeat;
+  background-size: 100% max(100svh, 36rem), 100% auto;
+  line-height: 1.4;
+}
+
+.blog-arrow {
+  --icon: url('/icons/icon-arrow-right.svg');
+  flex: none;
+  width: 1.2rem;
+  color: var(--accent);
+}
+
+@media (min-width: 48rem) {
+  .blog-page {
+    --blog-background: url('/images/blog/blog-background-desktop.webp');
+  }
+}

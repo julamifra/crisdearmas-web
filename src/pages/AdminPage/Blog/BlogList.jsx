@@ -3,9 +3,10 @@ import { Link } from 'react-router'
 import { blogCopy } from '../../../data/blog/blogCopy.js'
 import { changeBlogPosts } from '../../../data/blog/blogStore.js'
 import { routes } from '../../../routes.js'
-import BlogPhoto from '../../BlogArticle/BlogPhoto.jsx'
-import { AdminBackLink, AdminHeading } from '../AdminLayout.jsx'
+import BlogPhoto from '../../../components/BlogArticle/BlogPhoto.jsx'
+import { AdminBackLink } from '../Layout/AdminLayout.jsx'
 import { BlogConfirmation } from './BlogDialog.jsx'
+import BlogHeader from './BlogHeader.jsx'
 
 function BlogListRow({ record, copy, language, dateFormat, editPath, onDelete }) {
   const post = record.draft
@@ -71,13 +72,9 @@ export default function BlogList({ records, copy, language, base, suffix, backTo
   return (
     <>
       <AdminBackLink to={routes.admin + suffix}>{backToAdmin}</AdminBackLink>
-      <div className="admin-blog-header">
-        <div>
-          <AdminHeading>{copy.title}</AdminHeading>
-          <p>{copy.description}</p>
-        </div>
+      <BlogHeader title={copy.title} description={copy.description}>
         <Link className="admin-blog-button primary" to={base + '/nuevo' + suffix}>{copy.newPost}</Link>
-      </div>
+      </BlogHeader>
       <p className="admin-blog-local">{copy.local}</p>
       <section className="admin-blog-list" aria-label={copy.article}>
         <div className="admin-blog-filters">

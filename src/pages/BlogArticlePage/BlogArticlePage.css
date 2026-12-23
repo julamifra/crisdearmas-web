@@ -1,0 +1,17 @@
+.blog-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  margin-bottom: 1rem;
+}
+
+.blog-back .blog-arrow {
+  --icon: url('/icons/icon-arrow-left.svg');
+}
+
+.blog-back:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.2em;
+}

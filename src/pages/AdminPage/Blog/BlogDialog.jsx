@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-export default function BlogDialog({ title, children, onClose, wide = false }) {
+export default function BlogDialog({ title, children, onClose, className = '' }) {
   const dialog = useRef(null)
 
   useEffect(() => {
@@ -13,7 +13,7 @@ export default function BlogDialog({ title, children, onClose, wide = false }) {
 
   return (
     <dialog
-      className={wide ? 'admin-blog-dialog admin-blog-dialog-wide' : 'admin-blog-dialog'}
+      className={`admin-blog-dialog ${className}`.trim()}
       ref={dialog}
       aria-label={title}
       onCancel={event => {

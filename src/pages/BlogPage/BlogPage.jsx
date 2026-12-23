@@ -1,19 +1,21 @@
 import { Link, useOutletContext, useSearchParams } from 'react-router'
-import PageAction from '../../components/PageAction/PageAction.jsx'
-import { brand } from '../../data/site.js'
 import BlogPhoto from '../../components/BlogArticle/BlogPhoto.jsx'
+import BlogPageFrame from '../../components/BlogPageFrame/BlogPageFrame.jsx'
 import { blogCopy } from '../../data/blog/blogCopy.js'
 import { articlePath } from '../../data/blog/blogModel.js'
+import { listPublishedPosts } from '../../data/blog/blogRecords.js'
 import { useBlogPosts } from '../../data/blog/blogStore.js'
+import { brand } from '../../data/site.js'
+import FeaturedArticle from './FeaturedArticle.jsx'
 import './BlogPage.css'
 
 function ArticleListItem({ article, copy, language }) {
-  const { title, summary } = article[language]
+  const { slug, title, summary } = article[language]
 
   return (
     <li>
       <article>
-        <Link className="blog-list-link" to={articlePath(article, language)}>
+        <Link className="blog-list-link" to={articlePath(slug, language)}>
           <BlogPhoto src={article.image} className="blog-list-photo" />
           <div>
             <p className="blog-category">{copy.categories[article.category]}</p>
@@ -29,10 +31,7 @@ function ArticleListItem({ article, copy, language }) {
 
 export default function BlogPage() {
   const { t, language } = useOutletContext()
-  const records = useBlogPosts()
-  const published = records.filter(record => record.published).sort((first, second) => (
-    (second.published.publishedAt ?? '').localeCompare(first.published.publishedAt ?? '') || first.id.localeCompare(second.id)
-  ))
+  const published = listPublishedPosts(useBlogPosts())
   const [params, setParams] = useSearchParams()
   const copy = blogCopy[language]
   const requestedCategory = params.get('categoria')
@@ -50,7 +49,7 @@ export default function BlogPage() {
   }
 
   return (
-    <div className="page-content page-centered blog-page">
+    <BlogPageFrame>
       <title>{t.blog + ' | ' + brand.wordmark}</title>
       <div className="blog-layout">
         <div className="blog-heading">
@@ -66,17 +65,7 @@ export default function BlogPage() {
 
         <p className="sr-only" role="status">{copy.results(results.length + Number(Boolean(featured)))}</p>
 
-        {featured && (
-          <article className="blog-feature" aria-labelledby="blog-feature-title">
-            <BlogPhoto src={featured.image} alt={featured[language].imageAlt} />
-            <div className="blog-feature-copy">
-              <p className="blog-category">{copy.categories[featured.category]}</p>
-              <h2 id="blog-feature-title">{featured[language].title}</h2>
-              <p className="blog-feature-summary">{featured[language].summary}</p>
-              <PageAction className="blog-read" to={articlePath(featured, language)}>{copy.read}</PageAction>
-            </div>
-          </article>
-        )}
+        {featured && <FeaturedArticle article={featured} copy={copy} language={language} />}
 
         <section className="blog-results" aria-labelledby="blog-results-title">
           <h2 id="blog-results-title">{heading}</h2>
@@ -88,6 +77,6 @@ export default function BlogPage() {
         </section>
         {published.length > 0 && published.every(record => record.sample) && <p className="blog-sample">{copy.sample}</p>}
       </div>
-    </div>
+    </BlogPageFrame>
   )
 }

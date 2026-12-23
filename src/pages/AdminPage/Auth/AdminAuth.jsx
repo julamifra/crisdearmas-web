@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { AdminAccessPanel } from './AdminLayout.jsx'
+import { AdminAccessPanel } from '../Layout/AdminLayout.jsx'
 import AdminSession from './AdminSession.jsx'
 import AdminSignInForm from './AdminSignInForm.jsx'
 
