@@ -1,21 +1,11 @@
-import { useEffect, useRef } from 'react'
-import { Link, Navigate, Route, Routes, useLocation } from 'react-router'
+import { Link, Navigate, Route, Routes } from 'react-router'
 import { adminSections, routes } from '../../routes.js'
+import { AdminBackLink, AdminHeading } from '../../components/Admin/AdminLayout.jsx'
+import AdminBlogPage from './AdminBlogPage.jsx'
 
 const sectionIcons = {
   blog: '/icons/icon-document.svg',
   bookings: '/icons/icon-calendar.svg',
-}
-
-function AdminHeading({ children }) {
-  const heading = useRef(null)
-  const { pathname } = useLocation()
-
-  useEffect(() => {
-    heading.current.focus()
-  }, [pathname])
-
-  return <h1 className="admin-heading" ref={heading} tabIndex={-1}>{children}</h1>
 }
 
 function AdminOverview({ copy, suffix }) {
@@ -56,10 +46,7 @@ function AdminOverview({ copy, suffix }) {
 function AdminSection({ section, copy, suffix }) {
   return (
     <>
-      <Link className="admin-back" to={`${routes.admin}${suffix}`}>
-        <img src="/icons/icon-arrow-left.svg" width="20" height="20" alt="" />
-        {copy.backToAdmin}
-      </Link>
+      <AdminBackLink to={routes.admin + suffix}>{copy.backToAdmin}</AdminBackLink>
       <AdminHeading>{section.name}</AdminHeading>
       <div className="admin-section-placeholder">
         <p>{section.description}</p>
@@ -73,9 +60,8 @@ export default function AdminContent({ copy, suffix }) {
   return (
     <Routes>
       <Route index element={<AdminOverview copy={copy} suffix={suffix} />} />
-      {Object.entries(adminSections).map(([section, path]) => (
-        <Route key={section} path={path} element={<AdminSection section={copy.sections[section]} copy={copy} suffix={suffix} />} />
-      ))}
+      <Route path={adminSections.blog + '/:id?'} element={<AdminBlogPage adminCopy={copy} suffix={suffix} />} />
+      <Route path={adminSections.bookings} element={<AdminSection section={copy.sections.bookings} copy={copy} suffix={suffix} />} />
       <Route path="*" element={<Navigate to={`${routes.admin}${suffix}`} replace />} />
     </Routes>
   )

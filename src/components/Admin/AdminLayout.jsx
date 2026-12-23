@@ -1,4 +1,5 @@
-import { Link, useSearchParams } from 'react-router'
+import { useEffect, useRef } from 'react'
+import { Link, useLocation, useSearchParams } from 'react-router'
 import { brand } from '../../data/site.js'
 import { routes } from '../../routes.js'
 
@@ -38,5 +39,25 @@ export function AdminWorkspace({ sessionActions, children }) {
       </header>
       <main className="admin-container admin-workspace">{children}</main>
     </>
+  )
+}
+
+export function AdminHeading({ children }) {
+  const heading = useRef(null)
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    heading.current.focus({ preventScroll: true })
+  }, [pathname])
+
+  return <h1 className="admin-heading" ref={heading} tabIndex={-1}>{children}</h1>
+}
+
+export function AdminBackLink({ to, onClick, children }) {
+  return (
+    <Link className="admin-back" to={to} onClick={onClick}>
+      <img src="/icons/icon-arrow-left.svg" width="20" height="20" alt="" />
+      {children}
+    </Link>
   )
 }

@@ -1,30 +1,20 @@
-import { Link, useLocation, useOutletContext, useParams, useSearchParams } from 'react-router'
+import { Link, useOutletContext, useSearchParams } from 'react-router'
 import PageAction from '../../components/PageAction/PageAction.jsx'
 import { brand } from '../../data/site.js'
-import { routes } from '../../routes.js'
-import NotFoundPage from '../NotFoundPage/NotFoundPage.jsx'
-import { articles, featuredSlug } from './articles.js'
-import { blogCopy } from './blogCopy.js'
+import BlogPhoto from '../../components/BlogArticle/BlogPhoto.jsx'
+import { blogCopy } from '../../data/blog/blogCopy.js'
+import { articlePath } from '../../data/blog/blogModel.js'
+import { useBlogPosts } from '../../data/blog/blogStore.js'
 import './BlogPage.css'
 
-function BlogPhoto({ src }) {
-  return (
-    <img
-      className="blog-photo"
-      src={src}
-      alt=""
-      decoding="async"
-    />
-  )
-}
-
-function ArticleListItem({ article, copy, language, search }) {
+function ArticleListItem({ article, copy, language }) {
   const { title, summary } = article[language]
 
   return (
     <li>
       <article>
-        <Link className="blog-list-link" to={`${routes.blog}/${article.slug}${search}`} aria-label={title}>
+        <Link className="blog-list-link" to={articlePath(article, language)}>
+          <BlogPhoto src={article.image} className="blog-list-photo" />
           <div>
             <p className="blog-category">{copy.categories[article.category]}</p>
             <h3>{title}</h3>
@@ -39,13 +29,17 @@ function ArticleListItem({ article, copy, language, search }) {
 
 export default function BlogPage() {
   const { t, language } = useOutletContext()
-  const { search } = useLocation()
+  const records = useBlogPosts()
+  const published = records.filter(record => record.published).sort((first, second) => (
+    (second.published.publishedAt ?? '').localeCompare(first.published.publishedAt ?? '') || first.id.localeCompare(second.id)
+  ))
   const [params, setParams] = useSearchParams()
   const copy = blogCopy[language]
   const requestedCategory = params.get('categoria')
   const category = Object.hasOwn(copy.categories, requestedCategory) ? requestedCategory : 'all'
-  const featured = category === 'all' ? articles.find(article => article.slug === featuredSlug) : undefined
-  const results = articles.filter(article => article !== featured && (category === 'all' || article.category === category))
+  const featuredRecord = category === 'all' ? published.find(record => record.published.content.featured) : undefined
+  const featured = featuredRecord?.published.content
+  const results = published.filter(record => record !== featuredRecord && (category === 'all' || record.published.content.category === category))
   const heading = category === 'all' ? copy.latest : copy.categories[category]
 
   function filterBy(nextCategory) {
@@ -57,20 +51,13 @@ export default function BlogPage() {
 
   return (
     <div className="page-content page-centered blog-page">
-      <title>{`${t.blog} | ${brand.wordmark}`}</title>
+      <title>{t.blog + ' | ' + brand.wordmark}</title>
       <div className="blog-layout">
         <div className="blog-heading">
           <h1>{t.blog}</h1>
           <div className="blog-filters" role="group" aria-label={copy.filters}>
             {Object.entries(copy.categories).map(([key, label]) => (
-              <button
-                key={key}
-                type="button"
-                aria-pressed={key === category}
-                onClick={() => {
-                  if (key !== category) filterBy(key)
-                }}
-              >
+              <button key={key} type="button" aria-pressed={key === category} onClick={() => key !== category && filterBy(key)}>
                 {label}
               </button>
             ))}
@@ -81,14 +68,12 @@ export default function BlogPage() {
 
         {featured && (
           <article className="blog-feature" aria-labelledby="blog-feature-title">
-            {featured.image && <BlogPhoto src={featured.image} />}
+            <BlogPhoto src={featured.image} alt={featured[language].imageAlt} />
             <div className="blog-feature-copy">
               <p className="blog-category">{copy.categories[featured.category]}</p>
               <h2 id="blog-feature-title">{featured[language].title}</h2>
               <p className="blog-feature-summary">{featured[language].summary}</p>
-              <PageAction className="blog-read" to={`${routes.blog}/${featured.slug}${search}`}>
-                {copy.read}
-              </PageAction>
+              <PageAction className="blog-read" to={articlePath(featured, language)}>{copy.read}</PageAction>
             </div>
           </article>
         )}
@@ -97,48 +82,12 @@ export default function BlogPage() {
           <h2 id="blog-results-title">{heading}</h2>
           {results.length ? (
             <ul className="blog-list" role="list">
-              {results.map(article => (
-                <ArticleListItem key={article.slug} article={article} copy={copy} language={language} search={search} />
-              ))}
+              {results.map(record => <ArticleListItem key={record.id} article={record.published.content} copy={copy} language={language} />)}
             </ul>
           ) : <p>{copy.empty}</p>}
         </section>
-        <p className="blog-sample">{copy.sample}</p>
+        {published.length > 0 && published.every(record => record.sample) && <p className="blog-sample">{copy.sample}</p>}
       </div>
-    </div>
-  )
-}
-
-export function BlogArticlePage() {
-  const { language } = useOutletContext()
-  const { search } = useLocation()
-  const { slug } = useParams()
-  const article = articles.find(item => item.slug === slug)
-  const copy = blogCopy[language]
-
-  if (!article) return <NotFoundPage />
-
-  const { title, summary, paragraphs } = article[language]
-
-  return (
-    <div className="page-content page-centered blog-page">
-      <title>{`${title} | ${brand.wordmark}`}</title>
-      <article className="blog-article">
-        <Link className="blog-back" to={routes.blog + search}>
-          <span className="icon blog-arrow" aria-hidden="true" />
-          {copy.back}
-        </Link>
-        <header className="blog-article-header">
-          <p className="blog-category">{copy.categories[article.category]}</p>
-          <h1>{title}</h1>
-          <p className="blog-article-summary">{summary}</p>
-          <p className="blog-sample">{copy.sample}</p>
-        </header>
-        {article.image && <BlogPhoto src={article.image} />}
-        <div className="blog-article-body">
-          {paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-        </div>
-      </article>
     </div>
   )
 }

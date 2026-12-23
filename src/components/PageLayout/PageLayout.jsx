@@ -1,7 +1,9 @@
 import { useEffect } from 'react'
-import { Outlet, useLocation, useMatch, useSearchParams } from 'react-router'
+import { Outlet, useLocation, useMatch, useNavigate, useSearchParams } from 'react-router'
 import { brand } from '../../data/site.js'
 import { routes } from '../../routes.js'
+import { articlePath } from '../../data/blog/blogModel.js'
+import { publishedPostFor, useBlogPosts } from '../../data/blog/blogStore.js'
 import Header from '../Header/Header.jsx'
 import Footer from '../Footer/Footer.jsx'
 import { siteCopy } from './siteCopy.js'
@@ -10,6 +12,9 @@ import './PageLayout.css'
 export default function PageLayout() {
   const { pathname } = useLocation()
   const isHome = Boolean(useMatch(routes.home))
+  const articleMatch = useMatch(routes.blog + '/:slug')
+  const posts = useBlogPosts()
+  const navigate = useNavigate()
   const theme = isHome ? 'dark' : 'light'
   const logoSrc = isHome ? brand.logos.light : brand.logos.dark
   const [params, setParams] = useSearchParams()
@@ -23,6 +28,11 @@ export default function PageLayout() {
 
   function changeLanguage(nextLanguage) {
     if (language === nextLanguage) return
+    const post = articleMatch && publishedPostFor(posts, articleMatch.params.slug, language)
+    if (post) {
+      navigate(articlePath(post.published.content, nextLanguage))
+      return
+    }
 
     const next = new URLSearchParams(params)
     if (nextLanguage === 'en') next.set('lang', 'en')
