@@ -41,12 +41,28 @@ Vite sirve los archivos de `public/` desde la raíz de la web. Usa rutas como `/
 - Registra las rutas en `src/App.jsx`. Define los destinos compartidos en `src/routes.js` y añade el enlace al menú si corresponde.
 - El idioma se obtiene de `?lang=en` y se comparte desde `PageLayout` mediante el contexto de `Outlet`. Conserva el idioma en los enlaces internos y guarda el contenido exclusivo de una página junto a su JSX.
 
+### Estado, eventos y efectos
+
+| Si necesitas… | Usa… |
+| --- | --- |
+| Guardar un valor que cambia y afecta a la interfaz, como si un menú está abierto | `useState` en el componente que controla la interacción. |
+| Obtener un valor a partir de props o del estado, como el número de artículos filtrados | Un cálculo durante el renderizado. |
+| Compartir un valor entre componentes hermanos | Estado en el ancestro común más cercano y props. Usa contexto si muchos descendientes necesitan el mismo valor, como el idioma que `PageLayout` ya proporciona a través de `Outlet`. |
+| Gestionar varias transiciones relacionadas de un mismo estado | `useReducer` cuando agrupar las transiciones por acción facilite entenderlas. |
+| Responder a una interacción, como enviar un formulario | El manejador del evento correspondiente, por ejemplo, `onSubmit`. |
+| Sincronizar el componente con un sistema externo, como una suscripción a Supabase | `useEffect`, con una función de limpieza si hay que cancelar la suscripción al desmontar o cambiar sus dependencias. |
+| Acceder a un nodo del DOM o conservar un valor que no afecta al renderizado | `useRef`. |
+| Reutilizar lógica que necesita hooks | Un hook propio. Usa una función normal si la lógica se puede expresar sin hooks. Guarda el hook junto a la página o componente que lo usa y muévelo a una ubicación compartida cuando haya varios consumidores en distintas páginas. |
+
+Consulta las guías oficiales sobre [gestión del estado](https://react.dev/learn/managing-state), [efectos](https://react.dev/learn/you-might-not-need-an-effect) y [hooks propios](https://react.dev/learn/reusing-logic-with-custom-hooks).
+
 ## Skills del proyecto
 
 | Skill | Cuándo usarla |
 | --- | --- |
 | [Impeccable](.agents/skills/impeccable/SKILL.md) | Al diseñar o revisar la interfaz, por ejemplo, al implementar una maqueta o ajustar la jerarquía, la tipografía, la accesibilidad o el comportamiento responsive. Consulta `PRODUCT.md` y `DESIGN.md` para el contexto del sitio. |
 | [Vercel Composition Patterns](.agents/skills/vercel-composition-patterns/SKILL.md) | Al crear o refactorizar componentes React que comparten estructura o estado, o cuyas variantes hacen difíciles de entender las props. Aplica la regla que encaje con el caso y conserva las convenciones del proyecto. |
+| [Vercel React Best Practices](.agents/skills/vercel-react-best-practices/SKILL.md) | Al revisar el rendimiento de React en el navegador, por ejemplo, el JavaScript inicial, las peticiones en cadena y el coste de los renderizados. Usa las reglas de cliente compatibles con React, Vite y React Router. |
 
 Las maquetas para Impeccable pueden adjuntarse al chat o guardarse en `design-references/`, fuera de `public/`. Indica la página y el tamaño de pantalla de cada referencia.
 
