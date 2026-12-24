@@ -108,6 +108,42 @@
   outline-offset: 3px;
 }
 
+.admin-password-field {
+  position: relative;
+}
+
+.admin-password-field input {
+  padding-inline-end: 3.25rem;
+}
+
+.admin-password-field input::-ms-reveal {
+  display: none;
+}
+
+.admin-panel .admin-password-toggle {
+  position: absolute;
+  inset-block: 2px;
+  inset-inline-end: 2px;
+  display: grid;
+  inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-primary);
+}
+
+.admin-panel button.admin-password-toggle:hover {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+}
+
+.admin-panel .admin-password-toggle:focus-visible {
+  outline-offset: -3px;
+}
+
 .admin-panel .admin-secondary {
   background: transparent;
   color: var(--color-primary);
