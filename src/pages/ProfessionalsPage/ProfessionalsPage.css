@@ -109,7 +109,6 @@
 
 @media (min-width: 64rem) and (min-aspect-ratio: 6/5) {
   .professionals-page {
-    --page-body-size: clamp(1rem, 1.225vw, 1.25rem);
     padding-inline: clamp(4rem, 9.4vw, 11rem);
     padding-block-end: clamp(2.5rem, 5.5svh, 4rem);
     line-height: 1.28;
