@@ -11,8 +11,3 @@ export const profile = {
   name: 'Cristina de Armas',
   licenseNumber: 'M-34292',
 }
-
-export const languageOptions = [
-  { code: 'es', label: 'Español' },
-  { code: 'en', label: 'English' },
-]

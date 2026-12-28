@@ -1,6 +1,7 @@
 import { useState } from 'react'
+import { enrollAdminMfa, verifyAdminMfa } from '../../../services/authService.js'
 
-export default function AdminMfaForm({ auth, factorId, copy }) {
+export default function AdminMfaForm({ factorId, copy }) {
   const [enrollment, setEnrollment] = useState(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -10,9 +11,7 @@ export default function AdminMfaForm({ auth, factorId, copy }) {
     setBusy(true)
     setError('')
     try {
-      const { data, error: enrollmentError } = await auth.mfa.enroll({ factorType: 'totp', issuer: 'Psicohabit' })
-      if (enrollmentError) throw enrollmentError
-      setEnrollment(data)
+      setEnrollment(await enrollAdminMfa())
     } catch {
       setError(copy.setupError)
     } finally {
@@ -27,8 +26,7 @@ export default function AdminMfaForm({ auth, factorId, copy }) {
     setBusy(true)
     setError('')
     try {
-      const { error: verificationError } = await auth.mfa.challengeAndVerify({ factorId: activeFactor, code })
-      if (verificationError) throw verificationError
+      await verifyAdminMfa(activeFactor, code)
     } catch {
       form.reset()
       setError(copy.verificationError)

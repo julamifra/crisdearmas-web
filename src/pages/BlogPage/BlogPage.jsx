@@ -1,10 +1,11 @@
+import { useCallback } from 'react'
 import { Link, useOutletContext, useSearchParams } from 'react-router'
 import BlogPhoto from '../../components/BlogArticle/BlogPhoto.jsx'
 import BlogPageFrame from '../../components/BlogPageFrame/BlogPageFrame.jsx'
-import { blogCopy } from '../../data/blog/blogCopy.js'
-import { articlePath } from '../../data/blog/blogModel.js'
-import { listPublishedPosts } from '../../data/blog/blogRecords.js'
-import { useBlogPosts } from '../../data/blog/blogStore.js'
+import { blogCopy } from '../../i18n/blogCopy.js'
+import { articlePath } from '../../routes.js'
+import { listPublicArticles } from '../../services/blog/publicBlogService.js'
+import useAsyncQuery from '../../hooks/useAsyncQuery.js'
 import { brand } from '../../data/site.js'
 import FeaturedArticle from './FeaturedArticle.jsx'
 import './BlogPage.css'
@@ -31,14 +32,15 @@ function ArticleListItem({ article, copy, language }) {
 
 export default function BlogPage() {
   const { t, language } = useOutletContext()
-  const published = listPublishedPosts(useBlogPosts())
   const [params, setParams] = useSearchParams()
   const copy = blogCopy[language]
   const requestedCategory = params.get('categoria')
   const category = Object.hasOwn(copy.categories, requestedCategory) ? requestedCategory : 'all'
-  const featuredRecord = category === 'all' ? published.find(record => record.published.content.featured) : undefined
-  const featured = featuredRecord?.published.content
-  const results = published.filter(record => record !== featuredRecord && (category === 'all' || record.published.content.category === category))
+  const load = useCallback(signal => listPublicArticles(language, category, signal), [language, category])
+  const { data: published, loading, error, retry } = useAsyncQuery(load)
+  const featuredRecord = category === 'all' ? published?.find(record => record.content.featured) : undefined
+  const featured = featuredRecord?.content
+  const results = published?.filter(record => record !== featuredRecord) ?? []
   const heading = category === 'all' ? copy.latest : copy.categories[category]
 
   function filterBy(nextCategory) {
@@ -63,19 +65,20 @@ export default function BlogPage() {
           </div>
         </div>
 
-        <p className="sr-only" role="status">{copy.results(results.length + Number(Boolean(featured)))}</p>
+        {published && <p className="sr-only" role="status">{copy.results(published.length)}</p>}
 
         {featured && <FeaturedArticle article={featured} copy={copy} language={language} />}
 
         <section className="blog-results" aria-labelledby="blog-results-title">
           <h2 id="blog-results-title">{heading}</h2>
-          {results.length ? (
+          {loading && <p role="status">{t.loading}</p>}
+          {error && <div><p role="alert">{copy.loadError}</p><button type="button" onClick={retry}>{copy.retry}</button></div>}
+          {published && (results.length ? (
             <ul className="blog-list" role="list">
-              {results.map(record => <ArticleListItem key={record.id} article={record.published.content} copy={copy} language={language} />)}
+              {results.map(record => <ArticleListItem key={record.id} article={record.content} copy={copy} language={language} />)}
             </ul>
-          ) : <p>{copy.empty}</p>}
+          ) : !featured && <p>{copy.empty}</p>)}
         </section>
-        {published.length > 0 && published.every(record => record.sample) && <p className="blog-sample">{copy.sample}</p>}
       </div>
     </BlogPageFrame>
   )

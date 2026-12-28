@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router'
 import { instagramUrl, linkedinUrl, whatsappUrl } from '../../data/contact.js'
-import { brand, languageOptions } from '../../data/site.js'
+import { brand } from '../../data/site.js'
+import { languageOptions } from '../../i18n/languages.js'
 import { mainNavigation, routes } from '../../routes.js'
 import './Header.css'
 

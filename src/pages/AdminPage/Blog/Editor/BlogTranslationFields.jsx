@@ -1,6 +1,6 @@
 import { memo } from 'react'
-import { articlePath } from '../../../../data/blog/blogModel.js'
 import { brand } from '../../../../data/site.js'
+import { articlePath } from '../../../../routes.js'
 import BlogField from './BlogField.jsx'
 import RichTextEditor from './RichTextEditor.jsx'
 

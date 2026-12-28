@@ -1,14 +1,15 @@
 import { useState } from 'react'
+import { signOutAdmin } from '../../../services/authService.js'
 import { AdminAccessPanel, AdminWorkspace } from '../Layout/AdminLayout.jsx'
 import AdminMfaForm from './AdminMfaForm.jsx'
 import useAdminAccess from './useAdminAccess.js'
 
-function AdminAccessStatus({ access, auth, copy, onRetry }) {
+function AdminAccessStatus({ access, copy, onRetry }) {
   switch (access?.status) {
     case 'denied':
       return <p className="admin-error" role="alert">{copy.denied}</p>
     case 'mfa_required':
-      return <AdminMfaForm auth={auth} factorId={access.factorId} copy={copy} />
+      return <AdminMfaForm factorId={access.factorId} copy={copy} />
     case 'error':
       return (
         <div className="admin-feedback">
@@ -21,18 +22,16 @@ function AdminAccessStatus({ access, auth, copy, onRetry }) {
   }
 }
 
-export default function AdminSession({ client, accessToken, copy, children }) {
-  const { access, retry } = useAdminAccess(client, accessToken)
+export default function AdminSession({ accessToken, copy, children }) {
+  const { access, retry } = useAdminAccess(accessToken)
   const [signingOut, setSigningOut] = useState(false)
   const [signOutFailed, setSignOutFailed] = useState(false)
-  const { auth } = client
 
   async function signOut() {
     setSigningOut(true)
     setSignOutFailed(false)
     try {
-      const { error } = await auth.signOut({ scope: 'local' })
-      if (error) throw error
+      await signOutAdmin()
     } catch {
       setSignOutFailed(true)
     } finally {
@@ -55,7 +54,7 @@ export default function AdminSession({ client, accessToken, copy, children }) {
 
   return (
     <AdminAccessPanel title={copy.title}>
-      <AdminAccessStatus access={access} auth={auth} copy={copy} onRetry={retry} />
+      <AdminAccessStatus access={access} copy={copy} onRetry={retry} />
       {sessionActions}
     </AdminAccessPanel>
   )

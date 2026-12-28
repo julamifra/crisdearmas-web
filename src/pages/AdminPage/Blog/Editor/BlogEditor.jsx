@@ -1,4 +1,4 @@
-﻿import { useRef, useState } from 'react'
+﻿import { useCallback, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { blogLanguages } from '../../../../data/blog/blogModel.js'
 import { AdminBackLink } from '../../Layout/AdminLayout.jsx'
@@ -10,6 +10,8 @@ import BlogLanguageFields from './BlogLanguageFields.jsx'
 import BlogPreview from './BlogPreview.jsx'
 import { draftIssues, hasPublicationIssues } from './blogDraft.js'
 import useBlogDraft from './useBlogDraft.js'
+import { loadBlogCover } from '../../../../services/blog/blogCoverService.js'
+import useAsyncQuery from '../../../../hooks/useAsyncQuery.js'
 
 function PublicationIssues({ issues, copy, ref }) {
   const labels = {
@@ -34,38 +36,64 @@ function PublicationIssues({ issues, copy, ref }) {
   )
 }
 
-export default function BlogEditor({ records, record, copy, language, base, suffix }) {
+export default function BlogEditor({ record, copy, language, base, suffix }) {
   const { state } = useLocation()
   const navigate = useNavigate()
-  const { draft, dirty, savedRecord, updateShared, updateTranslation, save } = useBlogDraft(record)
+  const { draft, dirty, savedRecord, updateShared, updateTranslation, updateCover, save } = useBlogDraft(record)
   const [locale, setLocale] = useState(language)
   const [feedback, setFeedback] = useState(() => state?.message ? { message: state.message } : null)
   const [showIssues, setShowIssues] = useState(false)
+  const [serverIssue, setServerIssue] = useState(null)
   const [coverBroken, setCoverBroken] = useState(false)
+  const [uploading, setUploading] = useState(false)
+  const [saving, setSaving] = useState(false)
   const [dialog, setDialog] = useState(null)
   const issueList = useRef(null)
-  const issues = showIssues ? draftIssues(draft, records, savedRecord?.id, coverBroken) : null
+  const loadCover = useCallback(() => loadBlogCover(draft.coverPath), [draft.coverPath])
+  const cover = useAsyncQuery(draft.coverPath ? loadCover : null)
+  const coverSource = draft.coverPath ? cover.data : draft.image
+  const blocked = saving || uploading
+  const clientIssues = showIssues ? draftIssues(draft, coverBroken || Boolean(cover.error)) : null
+  const issues = serverIssue ?? clientIssues
 
-  function closeDialog() {
-    setDialog(null)
+  function changeCover(image, path) {
+    setCoverBroken(false)
+    updateCover(image, path)
   }
 
-  function saveArticle(action) {
+  function closeDialog() {
+    if (!saving) setDialog(null)
+  }
+
+  async function saveArticle(action) {
+    if (blocked) return
+    setSaving(true)
+    setServerIssue(null)
     try {
-      const saved = save(action)
+      const saved = await save(action)
       const message = { draft: copy.saved, publish: copy.publishedNotice, withdraw: copy.withdrawn }[action]
       if (!savedRecord) navigate(base + '/' + saved.id + suffix, { replace: true, state: { message } })
       setShowIssues(false)
       setFeedback({ message })
     } catch (error) {
-      const failureMessages = { conflict: copy.conflict, invalid: copy.publishIssues }
-      setFeedback({ error: true, message: failureMessages[error.message] ?? copy.saveError })
+      const [group, field] = error.details?.split('.') ?? []
+      if (field && ['shared', ...blogLanguages].includes(group) && ['blog_invalid', 'blog_duplicate_slug'].includes(error.message)) {
+        setFeedback(null)
+        setServerIssue({ [group]: [field] })
+        if (group !== 'shared') setLocale(group)
+        requestAnimationFrame(() => issueList.current?.focus())
+      } else {
+        setFeedback({ error: true, message: error.message === 'blog_conflict' ? copy.conflict : copy.saveError })
+      }
+    } finally {
+      setSaving(false)
+      setDialog(null)
     }
-    closeDialog()
   }
 
   function requestPublication() {
-    const currentIssues = issues ?? draftIssues(draft, records, savedRecord?.id, coverBroken)
+    setServerIssue(null)
+    const currentIssues = clientIssues ?? draftIssues(draft, coverBroken || Boolean(cover.error))
     if (hasPublicationIssues(currentIssues)) {
       setFeedback(null)
       setShowIssues(true)
@@ -91,16 +119,16 @@ export default function BlogEditor({ records, record, copy, language, base, suff
   return (
     <>
       <AdminBackLink to={base + suffix} onClick={event => {
-        if (dirty && !window.confirm(copy.unsaved)) event.preventDefault()
+        if (saving || (dirty && !window.confirm(copy.unsaved))) event.preventDefault()
       }}>
         {copy.back}
       </AdminBackLink>
-      <BlogHeader title={record ? copy.editPost : copy.newPost} description={dirty ? copy.unsaved : copy.local}>
+      <BlogHeader title={record ? copy.editPost : copy.newPost} description={dirty ? copy.unsaved : undefined}>
         <div className="admin-blog-actions">
-          <button type="button" className="admin-blog-button" onClick={() => setDialog('preview')}>{copy.preview}</button>
-          <button type="button" className="admin-blog-button" onClick={() => saveArticle('draft')}>{copy.save}</button>
-          <button type="button" className="admin-blog-button primary" onClick={requestPublication}>
-            {record?.published ? copy.publishUpdate : copy.publish}
+          <button type="button" className="admin-blog-button" disabled={blocked} onClick={() => setDialog('preview')}>{copy.preview}</button>
+          <button type="button" className="admin-blog-button" disabled={blocked} onClick={() => saveArticle('draft')}>{copy.save}</button>
+          <button type="button" className="admin-blog-button primary" disabled={blocked || cover.loading} onClick={requestPublication}>
+            {savedRecord?.published ? copy.publishUpdate : copy.publish}
           </button>
         </div>
       </BlogHeader>
@@ -109,27 +137,33 @@ export default function BlogEditor({ records, record, copy, language, base, suff
           {feedback.message}
         </p>
       )}
+      {saving && <p role="status">{copy.saving}</p>}
       {issues && hasPublicationIssues(issues) && <PublicationIssues issues={issues} copy={copy} ref={issueList} />}
 
-      <div className="admin-blog-editor-layout">
+      <div className="admin-blog-editor-layout" inert={saving}>
         <BlogLanguageFields draft={draft} locale={locale} onLocaleChange={setLocale} onChange={updateTranslation} copy={copy} />
         <BlogEditorSidebar
           draft={draft}
-          published={record?.published}
+          published={savedRecord?.published}
           language={language}
           locale={locale}
           copy={copy}
           onChange={updateShared}
+          coverSource={coverSource}
+          coverError={Boolean(cover.error)}
+          onRetryCover={cover.retry}
+          onChangeCover={changeCover}
+          onUploading={setUploading}
           onCoverError={setCoverBroken}
-          onWithdraw={() => setDialog('withdraw')}
+          onWithdraw={() => { if (!blocked) setDialog('withdraw') }}
         />
       </div>
 
       {dialog === 'preview' && (
-        <BlogPreview draft={draft} locale={locale} published={record?.published} copy={copy} onLocaleChange={setLocale} onClose={closeDialog} />
+        <BlogPreview draft={{ ...draft, image: coverSource ?? '' }} locale={locale} published={savedRecord?.published} copy={copy} onLocaleChange={setLocale} onClose={closeDialog} />
       )}
       {(dialog === 'publish' || dialog === 'withdraw') && (
-        <BlogConfirmation {...confirmation} cancelLabel={copy.cancel} onCancel={closeDialog} onConfirm={() => saveArticle(dialog)} />
+        <BlogConfirmation {...confirmation} cancelLabel={copy.cancel} onCancel={closeDialog} onConfirm={() => saveArticle(dialog)} pending={saving} />
       )}
     </>
   )

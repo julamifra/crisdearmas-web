@@ -1,6 +1,6 @@
-import { articlePath, blogLanguages, imageAddress } from '../../data/blog/blogModel.js'
+import { blogLanguages, imageAddress } from '../../data/blog/blogModel.js'
 import { brand, profile } from '../../data/site.js'
-import { routes } from '../../routes.js'
+import { articlePath, routes } from '../../routes.js'
 
 export default function BlogArticleMetadata({ article, language, publishedAt, modifiedAt }) {
   const content = article[language]

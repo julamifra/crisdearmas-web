@@ -3,10 +3,20 @@
 ## Panel de administración
 
 - **Acceso.** Hostinger sirve la aplicación React. El panel se abre escribiendo `/admin` y queda fuera de la navegación y del sitemap. Supabase Auth gestiona el acceso por correo y contraseña con un segundo factor TOTP. Las cuentas se dan de alta de forma controlada y la base de datos comprueba que la cuenta pertenece al equipo administrador y que la sesión ha verificado el segundo factor (`aal2`). El navegador solo recibe la URL y la clave publicable de Supabase.
-- **Blog.** El panel permite editar borradores y publicar artículos. La web pública solo puede leer artículos publicados. Conservaremos las URL y los slugs al importar los artículos actuales de `src/pages/BlogPage/articles.js`.
+- **Blog.** El panel permite crear, listar, editar, publicar, retirar y eliminar artículos bilingües. Las operaciones privadas requieren pertenecer al equipo administrador y haber verificado MFA. El blog público consulta únicamente la versión publicada.
 - **Reservas.** El panel gestiona disponibilidad y citas. Cuando se habilite la reserva pública en `/pedir-cita`, la API devolverá únicamente horarios disponibles. Una operación transaccional en Postgres comprobará el horario y evitará que se confirme dos veces. El público y el personal autorizado tendrán permisos distintos. Guardaremos solo los datos de contacto necesarios para gestionar la cita y su estado.
 
-El login y el control de acceso viven en `src/pages/AdminPage/` y en la migración `admin_access`. El blog y las reservas se incorporarán después. Antes de diseñar las tablas de reservas se concretarán la duración de las citas, el flujo de confirmación, las cancelaciones y las notificaciones.
+El login y el control de acceso viven en `src/pages/AdminPage/` y en la migración `admin_access`. Antes de diseñar las tablas de reservas se concretarán la duración de las citas, el flujo de confirmación, las cancelaciones y las notificaciones.
+
+## Blog
+
+El [diseño del blog](blog-design.md) describe el modelo y los permisos. La migración `blog_backend` crea el esquema, las operaciones y el bucket privado `blog-covers`. El blog empieza vacío y todo su contenido se crea desde el panel y se guarda en Supabase. La función `blog-cover` sirve portadas publicadas mediante los permisos del visitante. Al abrir el listado de administración, el panel puede limpiar hasta 50 portadas de más de 24 horas sin referencias en el borrador ni en la publicación. La retirada de un artículo impide el acceso público a la portada en peticiones nuevas si ninguna publicación la referencia.
+
+Publica primero el backend con **Deploy Supabase** y después el build de Hostinger con `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY` del mismo proyecto. El workflow detecta las migraciones, la función y su configuración en `main`.
+
+### Comprobaciones locales
+
+Tras `supabase start` y `supabase db reset`, ejecuta `psql "$LOCAL_SUPABASE_DB_URL" -f tests/blogBackend.sql`, con la URL de base de datos local que muestra `supabase status`. La prueba verifica que el blog arranca vacío, los permisos de roles, la publicación, la privacidad de borradores y portadas, los cambios de URL, los conflictos y el borrado. Los datos de prueba se revierten al terminar. Ejecuta también `node --test tests/blogDraft.test.js` y `npm run build` con Node.js 24.
 
 ## Desarrollo local
 

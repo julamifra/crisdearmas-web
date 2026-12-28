@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
+import { getAdminAccess } from '../../../services/authService.js'
 
-const accessStatuses = ['authorized', 'mfa_required', 'denied']
-
-export default function useAdminAccess(client, accessToken) {
+export default function useAdminAccess(accessToken) {
   const [result, setResult] = useState(null)
   const [attempt, setAttempt] = useState(0)
 
@@ -12,17 +11,8 @@ export default function useAdminAccess(client, accessToken) {
 
     async function checkAccess() {
       try {
-        const { data: status, error } = await client.rpc('admin_access').abortSignal(signal)
-        if (error || !accessStatuses.includes(status)) throw error ?? new Error('Unexpected admin access status')
-
-        let factorId = null
-        if (status === 'mfa_required') {
-          const { data, error: factorError } = await client.auth.mfa.listFactors()
-          if (factorError) throw factorError
-          factorId = data.totp[0]?.id ?? null
-        }
-
-        if (!signal.aborted) setResult({ accessToken, attempt, status, factorId })
+        const access = await getAdminAccess(signal)
+        if (!signal.aborted) setResult({ accessToken, attempt, ...access })
       } catch {
         if (!signal.aborted) setResult({ accessToken, attempt, status: 'error' })
       }
@@ -30,12 +20,14 @@ export default function useAdminAccess(client, accessToken) {
 
     checkAccess()
     return () => controller.abort()
-  }, [client, accessToken, attempt])
+  }, [accessToken, attempt])
 
   function retry() {
     setAttempt(previous => previous + 1)
   }
 
-  const access = result && result.accessToken === accessToken && result.attempt === attempt ? result : null
+  // AdminSession is keyed by user, so a refresh can keep the editor mounted during revalidation.
+  const isCurrent = result?.accessToken === accessToken && result?.attempt === attempt
+  const access = isCurrent || result?.status === 'authorized' ? result : null
   return { access, retry }
 }

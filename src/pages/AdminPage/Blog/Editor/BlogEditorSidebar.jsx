@@ -1,10 +1,14 @@
 import { Link } from 'react-router'
-import { blogCopy } from '../../../../data/blog/blogCopy.js'
-import { articlePath, blogCategories } from '../../../../data/blog/blogModel.js'
+import { blogCategories } from '../../../../data/blog/blogModel.js'
+import { blogCopy } from '../../../../i18n/blogCopy.js'
+import { articlePath } from '../../../../routes.js'
 import BlogCoverField from './BlogCoverField.jsx'
 import BlogField from './BlogField.jsx'
 
-export default function BlogEditorSidebar({ draft, published, language, locale, copy, onChange, onCoverError, onWithdraw }) {
+export default function BlogEditorSidebar({
+  draft, published, language, locale, copy, onChange, coverSource, coverError,
+  onRetryCover, onChangeCover, onUploading, onCoverError, onWithdraw,
+}) {
   return (
     <aside className="admin-blog-editor-sidebar">
       <section className="admin-blog-panel">
@@ -33,7 +37,10 @@ export default function BlogEditorSidebar({ draft, published, language, locale, 
       </section>
       <section className="admin-blog-panel">
         <h2>{copy.cover}</h2>
-        <BlogCoverField image={draft.image} onChange={value => onChange('image', value)} onImageError={onCoverError} copy={copy} />
+        <BlogCoverField
+          image={draft.image} source={coverSource} uploaded={Boolean(draft.coverPath)} coverError={coverError} onRetryCover={onRetryCover}
+          onChange={onChangeCover} onUploading={onUploading} onImageError={onCoverError} copy={copy}
+        />
       </section>
     </aside>
   )

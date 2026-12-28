@@ -1,10 +1,10 @@
 import { Suspense, useEffect } from 'react'
 import { Outlet, useLocation, useMatch, useNavigate, useSearchParams } from 'react-router'
 import { brand } from '../../data/site.js'
+import { siteCopy } from '../../i18n/siteCopy.js'
 import { routes } from '../../routes.js'
 import Header from '../Header/Header.jsx'
 import Footer from '../Footer/Footer.jsx'
-import { siteCopy } from './siteCopy.js'
 import './PageLayout.css'
 
 export default function PageLayout() {
@@ -27,9 +27,9 @@ export default function PageLayout() {
     if (language === nextLanguage) return
     if (articleMatch) {
       const currentUrl = window.location.href
-      const { translatedArticlePath } = await import('../../data/blog/blogNavigation.js')
+      const { translatedArticlePath } = await import('./blogNavigation.js')
+      const destination = await translatedArticlePath(articleMatch.params.slug, language, nextLanguage).catch(() => null)
       if (window.location.href !== currentUrl) return
-      const destination = translatedArticlePath(articleMatch.params.slug, language, nextLanguage)
       if (destination) {
         navigate(destination)
         return

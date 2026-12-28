@@ -1,12 +1,13 @@
 import { useState } from 'react'
+import { signInAdmin } from '../../../services/authService.js'
 
 function getSignInErrorMessage(error, copy) {
-  if (error.status === 429) return copy.tooManyAttempts
-  if (error.code === 'invalid_credentials') return copy.invalidCredentials
+  if (error?.status === 429) return copy.tooManyAttempts
+  if (error?.code === 'invalid_credentials') return copy.invalidCredentials
   return copy.signInError
 }
 
-export default function AdminSignInForm({ auth, copy }) {
+export default function AdminSignInForm({ copy }) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [passwordVisible, setPasswordVisible] = useState(false)
@@ -17,13 +18,9 @@ export default function AdminSignInForm({ auth, copy }) {
     setError('')
     setBusy(true)
     try {
-      const { error: signInError } = await auth.signInWithPassword({
-        email: fields.get('email').trim(),
-        password: fields.get('password'),
-      })
-      if (signInError) setError(getSignInErrorMessage(signInError, copy))
-    } catch {
-      setError(copy.signInError)
+      await signInAdmin(fields.get('email').trim(), fields.get('password'))
+    } catch (error) {
+      setError(getSignInErrorMessage(error, copy))
     } finally {
       setBusy(false)
     }

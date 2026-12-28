@@ -2,7 +2,7 @@ import { useSearchParams } from 'react-router'
 import AdminAuth from './Auth/AdminAuth.jsx'
 import { AdminAccessPanel } from './Layout/AdminLayout.jsx'
 import { brand } from '../../data/site.js'
-import { adminClient } from './adminClient.js'
+import { isAdminAuthConfigured } from '../../services/authService.js'
 import { adminCopy } from './adminCopy.js'
 import AdminRoutes from './AdminRoutes.jsx'
 import './AdminPage.css'
@@ -17,8 +17,8 @@ export default function AdminPage() {
     <div className="admin-page" lang={language}>
       <title>{`${copy.title} | ${brand.wordmark}`}</title>
       <meta name="robots" content="noindex, nofollow" />
-      {adminClient ? (
-        <AdminAuth client={adminClient} copy={copy}>
+      {isAdminAuthConfigured ? (
+        <AdminAuth copy={copy}>
           <AdminRoutes copy={copy} language={language} suffix={suffix} />
         </AdminAuth>
       ) : (

@@ -26,14 +26,14 @@ export default function BlogDialog({ title, children, onClose, className = '' })
   )
 }
 
-export function BlogConfirmation({ title, description, cancelLabel, confirmLabel, onCancel, onConfirm, confirmClassName = 'primary' }) {
+export function BlogConfirmation({ title, description, cancelLabel, confirmLabel, onCancel, onConfirm, pending = false, confirmClassName = 'primary' }) {
   return (
     <BlogDialog title={title} onClose={onCancel}>
       <h2>{title}</h2>
       <p>{description}</p>
       <div className="admin-blog-actions">
-        <button type="button" className="admin-blog-button" onClick={onCancel} autoFocus>{cancelLabel}</button>
-        <button type="button" className={'admin-blog-button ' + confirmClassName} onClick={onConfirm}>{confirmLabel}</button>
+        <button type="button" className="admin-blog-button" onClick={onCancel} disabled={pending} autoFocus>{cancelLabel}</button>
+        <button type="button" className={'admin-blog-button ' + confirmClassName} onClick={onConfirm} disabled={pending}>{confirmLabel}</button>
       </div>
     </BlogDialog>
   )

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
-import { blogCopy } from '../../../data/blog/blogCopy.js'
-import { changeBlogPosts } from '../../../data/blog/blogStore.js'
+import { blogCopy } from '../../../i18n/blogCopy.js'
+import { deleteAdminArticle } from '../../../services/blog/adminBlogService.js'
 import { routes } from '../../../routes.js'
 import BlogPhoto from '../../../components/BlogArticle/BlogPhoto.jsx'
 import { AdminBackLink } from '../Layout/AdminLayout.jsx'
@@ -11,14 +11,14 @@ import BlogHeader from './BlogHeader.jsx'
 function BlogListRow({ record, copy, language, dateFormat, editPath, onDelete }) {
   const post = record.draft
   const title = post[language].title || post.es.title || post.en.title || copy.untitled
-  const hasDraftChanges = record.published && JSON.stringify(post) !== JSON.stringify(record.published.content)
-  const subtitle = [blogCopy[language].categories[post.category], record.sample && copy.sample].filter(Boolean).join(' · ')
+  const thumbnail = record.thumbnail ?? post.image
+  const subtitle = blogCopy[language].categories[post.category]
 
   return (
     <li className="admin-blog-row">
       <div className="admin-blog-thumb">
-        {post.image
-          ? <BlogPhoto src={post.image} />
+        {thumbnail
+          ? <BlogPhoto src={thumbnail} />
           : <img src="/icons/icon-document.svg" width="24" height="24" alt="" />}
       </div>
       <div className="admin-blog-row-title">
@@ -29,7 +29,7 @@ function BlogListRow({ record, copy, language, dateFormat, editPath, onDelete })
         <span className="admin-blog-status" data-published={Boolean(record.published)}>
           {record.published ? copy.published : copy.draft}
         </span>
-        {hasDraftChanges && <small>{copy.pending}</small>}
+        {record.pending && <small>{copy.pending}</small>}
       </div>
       <div className="admin-blog-row-date">
         {record.updatedAt && (
@@ -50,23 +50,31 @@ export default function BlogList({ records, copy, language, base, suffix, backTo
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState('all')
   const [deleting, setDeleting] = useState(null)
+  const [deletePending, setDeletePending] = useState(false)
+  const [deletedIds, setDeletedIds] = useState([])
   const [feedback, setFeedback] = useState(null)
   const dateFormat = new Intl.DateTimeFormat(language, { dateStyle: 'medium' })
   const normalizedQuery = query.trim().toLocaleLowerCase(language)
-  const results = records.filter(record => {
+  const remaining = records.filter(record => !deletedIds.includes(record.id))
+  const results = remaining.filter(record => {
     const status = record.published ? 'published' : 'draft'
     const titles = [record.draft.es.title, record.draft.en.title]
     return (filter === 'all' || filter === status) && titles.some(title => title.toLocaleLowerCase(language).includes(normalizedQuery))
   })
 
-  function deletePost() {
+  async function deletePost() {
+    if (deletePending) return
+    setDeletePending(true)
     try {
-      changeBlogPosts(posts => posts.filter(post => post.id !== deleting.id))
+      await deleteAdminArticle(deleting.id, deleting.version)
+      setDeletedIds(ids => [...ids, deleting.id])
       setFeedback({ message: copy.removed })
-    } catch {
-      setFeedback({ message: copy.saveError, error: true })
+    } catch (error) {
+      setFeedback({ message: error.message === 'blog_conflict' ? copy.conflict : copy.deleteError, error: true })
+    } finally {
+      setDeletePending(false)
+      setDeleting(null)
     }
-    setDeleting(null)
   }
 
   return (
@@ -75,7 +83,6 @@ export default function BlogList({ records, copy, language, base, suffix, backTo
       <BlogHeader title={copy.title} description={copy.description}>
         <Link className="admin-blog-button primary" to={base + '/nuevo' + suffix}>{copy.newPost}</Link>
       </BlogHeader>
-      <p className="admin-blog-local">{copy.local}</p>
       <section className="admin-blog-list" aria-label={copy.article}>
         <div className="admin-blog-filters">
           <label>
@@ -105,7 +112,7 @@ export default function BlogList({ records, copy, language, base, suffix, backTo
               />
             ))}
           </ul>
-        ) : <p className="admin-blog-empty">{records.length ? copy.noResults : copy.empty}</p>}
+        ) : <p className="admin-blog-empty">{remaining.length ? copy.noResults : copy.empty}</p>}
       </section>
       {deleting && (
         <BlogConfirmation
@@ -114,8 +121,9 @@ export default function BlogList({ records, copy, language, base, suffix, backTo
           cancelLabel={copy.cancel}
           confirmLabel={copy.remove}
           confirmClassName="danger filled"
-          onCancel={() => setDeleting(null)}
+          onCancel={() => { if (!deletePending) setDeleting(null) }}
           onConfirm={deletePost}
+          pending={deletePending}
         />
       )}
     </>

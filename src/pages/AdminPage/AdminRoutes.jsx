@@ -1,9 +1,10 @@
 import { lazy, Suspense } from 'react'
-import { Link, Navigate, Route, Routes } from 'react-router'
+import { Link, Navigate, Outlet, Route, Routes } from 'react-router'
 import { adminSections, routes } from '../../routes.js'
 import { AdminBackLink, AdminHeading } from './Layout/AdminLayout.jsx'
 
-const AdminBlogPage = lazy(() => import('./Blog/AdminBlogPage.jsx'))
+const AdminBlogListPage = lazy(() => import('./Blog/AdminBlogListPage.jsx'))
+const AdminBlogEditorPage = lazy(() => import('./Blog/AdminBlogEditorPage.jsx'))
 
 const sectionIcons = {
   blog: '/icons/icon-document.svg',
@@ -59,17 +60,22 @@ function AdminSection({ section, copy, suffix }) {
 }
 
 export default function AdminRoutes({ copy, language, suffix }) {
+  const blogPageProps = { adminCopy: copy, language, suffix, base: `${routes.admin}/${adminSections.blog}` }
   return (
     <Routes>
       <Route index element={<AdminOverview copy={copy} suffix={suffix} />} />
       <Route
-        path={adminSections.blog + '/:id?'}
+        path={adminSections.blog}
         element={(
           <Suspense fallback={<p role="status">{copy.loading}</p>}>
-            <AdminBlogPage adminCopy={copy} language={language} suffix={suffix} />
+            <Outlet />
           </Suspense>
         )}
-      />
+      >
+        <Route index element={<AdminBlogListPage {...blogPageProps} />} />
+        <Route path="nuevo" element={<AdminBlogEditorPage {...blogPageProps} />} />
+        <Route path=":id" element={<AdminBlogEditorPage {...blogPageProps} />} />
+      </Route>
       <Route path={adminSections.bookings} element={<AdminSection section={copy.sections.bookings} copy={copy} suffix={suffix} />} />
       <Route path="*" element={<Navigate to={`${routes.admin}${suffix}`} replace />} />
     </Routes>

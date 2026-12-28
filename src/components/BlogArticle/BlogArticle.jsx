@@ -1,6 +1,6 @@
 import { createElement, Fragment } from 'react'
 import { Link } from 'react-router'
-import { blogCopy } from '../../data/blog/blogCopy.js'
+import { blogCopy } from '../../i18n/blogCopy.js'
 import { linkAddress, referenceLinks } from '../../data/blog/blogModel.js'
 import { profile } from '../../data/site.js'
 import { routes } from '../../routes.js'
@@ -31,7 +31,7 @@ function renderNode(node, index) {
   return createElement(element, { key: index, start }, node.content?.map(renderNode))
 }
 
-export default function BlogArticle({ article, language, children, publishedAt, modifiedAt, sample }) {
+export default function BlogArticle({ article, language, children, publishedAt, modifiedAt }) {
   const copy = blogCopy[language]
   const content = article[language]
   const authorPath = routes.about + (language === 'en' ? '?lang=en' : '')
@@ -50,7 +50,6 @@ export default function BlogArticle({ article, language, children, publishedAt, 
           {publishedAt && <time dateTime={publishedAt}>{dateFormat.format(new Date(publishedAt))}</time>}
           {modifiedAt && <span>{copy.updated} <time dateTime={modifiedAt}>{dateFormat.format(new Date(modifiedAt))}</time></span>}
         </div>
-        {sample && <p className="blog-sample">{copy.sample}</p>}
       </header>
       <BlogPhoto src={article.image} alt={content.imageAlt} />
       <div className="blog-article-body blog-rich-text">{content.body.content?.map(renderNode)}</div>

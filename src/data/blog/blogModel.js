@@ -1,6 +1,4 @@
 import { profile } from '../site.js'
-import { routes } from '../../routes.js'
-import { articles, featuredSlug } from './articles.js'
 
 export const blogLanguages = ['es', 'en']
 export const blogCategories = ['maternidad', 'relaciones', 'bienestar']
@@ -35,11 +33,6 @@ export function slugFromTitle(value) {
     .replace(/^-|-$/g, '')
 }
 
-export function articlePath(slug, language) {
-  const suffix = language === 'en' ? '?lang=en' : ''
-  return `${routes.blog}/${slug}${suffix}`
-}
-
 export function linkAddress(value) {
   if (typeof value !== 'string') return undefined
   const address = value.trim()
@@ -56,7 +49,6 @@ export function linkAddress(value) {
 export function imageAddress(value) {
   const address = linkAddress(value)
   if (/^(\/[^/]|https?:\/\/)/.test(address ?? '')) return address
-  if (/^data:image\/(?:jpeg|png|webp|gif|avif);base64,[a-z0-9+/=]+$/i.test(value)) return value
 }
 
 export function referenceLinks(value) {
@@ -67,10 +59,10 @@ function hasText(node) {
   return Boolean(node.text?.trim()) || Boolean(node.content?.some(hasText))
 }
 
-export function publicationIssues(post, records, currentId) {
+export function publicationIssues(post) {
   const shared = []
   if (!blogCategories.includes(post.category)) shared.push('category')
-  if (!imageAddress(post.image)) shared.push('image')
+  if (!post.coverPath && !imageAddress(post.image)) shared.push('image')
   if (!post.author.trim()) shared.push('author')
 
   const issues = { shared }
@@ -80,13 +72,7 @@ export function publicationIssues(post, records, currentId) {
     if (!content.title.trim()) fields.push('title')
     if (!content.summary.trim()) fields.push('summary')
     if (!hasText(content.body)) fields.push('body')
-    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(content.slug)) fields.push('slug')
-    else if (records.some(record => record.id !== currentId && (
-      record.draft[language].slug === content.slug ||
-      record.published?.content[language].slug === content.slug ||
-      record.lastPublishedSlugs[language] === content.slug ||
-      record.aliases[language].includes(content.slug)
-    ))) fields.push('duplicate')
+    if (content.slug.length > 200 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(content.slug)) fields.push('slug')
     if (referenceLinks(content.references).some(link => !/^https?:\/\//.test(linkAddress(link) ?? ''))) {
       fields.push('references')
     }
@@ -94,35 +80,3 @@ export function publicationIssues(post, records, currentId) {
   }
   return issues
 }
-
-export const sampleBlogPosts = articles.map((article, index) => {
-  const content = {
-    ...newBlogPost(),
-    category: article.category,
-    image: article.image ?? '/images/blog/blog-background-desktop.webp',
-    featured: article.slug === featuredSlug,
-  }
-  for (const language of blogLanguages) {
-    const { title, summary, paragraphs } = article[language]
-    content[language] = {
-      ...emptyTranslation,
-      title,
-      summary,
-      slug: language === 'es' ? article.slug : slugFromTitle(title),
-      body: {
-        type: 'doc',
-        content: paragraphs.map(text => ({ type: 'paragraph', content: [{ type: 'text', text }] })),
-      },
-    }
-  }
-  return {
-    id: `sample-${index + 1}`,
-    sample: true,
-    draft: content,
-    published: { content, publishedAt: null, modifiedAt: null },
-    firstPublishedAt: null,
-    updatedAt: null,
-    lastPublishedSlugs: { es: content.es.slug, en: content.en.slug },
-    aliases: { es: [], en: [article.slug] },
-  }
-})

@@ -1,11 +1,12 @@
 export const blogCopy = {
   es: {
+    loadError: 'No se pudo cargar el blog.',
+    retry: 'Volver a intentar',
     filters: 'Filtrar artículos por tema',
     categories: { all: 'Todos', maternidad: 'Maternidad', relaciones: 'Relaciones', bienestar: 'Bienestar' },
     latest: 'Últimos artículos',
     read: 'Leer artículo',
     back: 'Volver al blog',
-    sample: 'Contenido de muestra',
     untitled: 'Artículo sin título',
     updated: 'Actualizado el',
     references: 'Referencias',
@@ -13,12 +14,13 @@ export const blogCopy = {
     results: count => count === 1 ? '1 artículo' : `${count} artículos`,
   },
   en: {
+    loadError: 'Unable to load the blog.',
+    retry: 'Try again',
     filters: 'Filter articles by topic',
     categories: { all: 'All', maternidad: 'Motherhood', relaciones: 'Relationships', bienestar: 'Wellbeing' },
     latest: 'Latest articles',
     read: 'Read article',
     back: 'Back to the blog',
-    sample: 'Sample content',
     untitled: 'Untitled article',
     updated: 'Updated on',
     references: 'References',

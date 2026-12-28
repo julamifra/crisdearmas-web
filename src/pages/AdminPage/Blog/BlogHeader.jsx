@@ -5,7 +5,7 @@ export default function BlogHeader({ title, description, children }) {
     <div className="admin-blog-header">
       <div>
         <AdminHeading>{title}</AdminHeading>
-        <p>{description}</p>
+        {description && <p>{description}</p>}
       </div>
       {children}
     </div>

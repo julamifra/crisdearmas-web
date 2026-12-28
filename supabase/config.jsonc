@@ -24,6 +24,11 @@
       }
     }
   },
+  "functions": {
+    "blog-cover": {
+      "verify_jwt": false
+    }
+  },
   "remotes": {
     "production": {
       "project_id": "env(SUPABASE_PROJECT_REF)",

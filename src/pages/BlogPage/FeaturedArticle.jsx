@@ -1,6 +1,6 @@
 import BlogPhoto from '../../components/BlogArticle/BlogPhoto.jsx'
 import PageAction from '../../components/PageAction/PageAction.jsx'
-import { articlePath } from '../../data/blog/blogModel.js'
+import { articlePath } from '../../routes.js'
 
 export default function FeaturedArticle({ article, copy, language }) {
   const { slug, title, summary, imageAlt } = article[language]

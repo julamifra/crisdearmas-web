@@ -12,6 +12,11 @@ export const routes = {
   admin: '/admin',
 }
 
+export function articlePath(slug, language) {
+  const suffix = language === 'en' ? '?lang=en' : ''
+  return `${routes.blog}/${slug}${suffix}`
+}
+
 export const adminSections = {
   blog: 'blog',
   bookings: 'reservas',

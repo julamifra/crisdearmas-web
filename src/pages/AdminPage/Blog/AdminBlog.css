@@ -19,17 +19,11 @@
 
 .admin-blog-header p,
 .admin-blog-muted,
-.admin-blog-local,
 .admin-blog-row-title p,
 .admin-blog-row-date,
 .admin-blog-count,
 .admin-blog-field small {
   color: var(--color-slate-light);
-}
-
-.admin-blog-local {
-  margin-block-end: 1rem;
-  font-size: 0.875rem;
 }
 
 .admin-blog-actions,

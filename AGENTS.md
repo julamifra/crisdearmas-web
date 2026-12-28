@@ -11,7 +11,7 @@ Frontend con React, Vite, Tailwind CSS y React Router alojado en Hostinger. Supa
 | `src/App.jsx` | Declaración de rutas. |
 | `src/routes.js` | Destinos internos y modalidades que comparten el router, la navegación y la portada. |
 | `src/components/PageLayout/` | Estructura de página y estilos compartidos. |
-| `src/components/PageLayout/siteCopy.js` | Textos en español e inglés que se comparten entre páginas o componentes. |
+| `src/i18n/` | Textos en español e inglés que se comparten entre páginas o componentes y opciones del selector de idioma. |
 | `src/components/Header/` | Cabecera y navegación principal. |
 | `src/components/Footer/` | Pie de página. |
 | `src/components/PageAction/` | Enlace de acción reutilizable de las páginas. |
@@ -22,7 +22,7 @@ Frontend con React, Vite, Tailwind CSS y React Router alojado en Hostinger. Supa
 | `src/pages/AppointmentPage/` | Página para pedir cita (`/pedir-cita`). |
 | `src/pages/BlogPage/` y `src/pages/BlogArticlePage/` | Listado público del blog y detalle del artículo. |
 | `src/pages/AdminPage/` | Rutas del panel. `Auth/` concentra el acceso y `Blog/Editor/` contiene la edición bilingüe y el guardado. |
-| `src/data/blog/` | Modelo de artículos, publicaciones y persistencia local compartidos entre el blog y el panel. |
+| `src/data/blog/` | Modelo de artículos compartido entre el blog y el panel. |
 | `src/pages/NotFoundPage/` | Página para rutas desconocidas (`*`). |
 | `src/index.css` | Hoja de estilos global que carga Tailwind CSS. |
 | `public/images/` | Imágenes públicas organizadas por página. El retrato de portada está en `public/images/home/home-cristina.webp`. |

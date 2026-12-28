@@ -13,9 +13,11 @@ Las rutas se declaran en `src/App.jsx` y las páginas están en `src/pages/`. La
 
 Las rutas públicas usan `src/components/PageLayout/PageLayout.jsx`. Este componente mantiene la cabecera y el pie y muestra el contenido de cada página dentro de `<Outlet />`. Los componentes y las páginas tienen su propia carpeta con el JSX y los estilos correspondientes.
 
-Los datos compartidos están en `src/data/site.js` (marca, perfil e idiomas) y `src/data/contact.js` (canales de contacto). Los textos comunes en español e inglés están en `src/components/PageLayout/siteCopy.js`.
+Los datos compartidos están en `src/data/`, con la marca y el perfil en `site.js`, los canales de contacto en `contact.js` y el modelo del blog en `blog/blogModel.js`. Los textos compartidos en español e inglés y las opciones de idioma están en `src/i18n/`.
 
-El contenido propio de cada página o componente vive junto a su JSX. Los artículos del blog están en `src/pages/BlogPage/articles.js`, los borradores legales en `src/pages/LegalPage/legalCopy.js` y la información de docencia del pie en `src/components/Footer/footerContent.js`.
+El contenido propio de cada página o componente vive junto a su JSX. Los artículos se gestionan desde `/admin/blog` y se guardan en [Supabase](supabase/README.md#blog). Los borradores legales están en `src/pages/LegalPage/legalCopy.js` y la información de docencia del pie en `src/components/Footer/footerContent.js`.
+
+Las llamadas a Supabase desde el frontend se agrupan en `src/services/`. `authService.js` gestiona el acceso al panel y `blog/` contiene las operaciones públicas, administrativas y de portadas. `src/hooks/useAsyncQuery.js` gestiona la carga, los errores y los reintentos de las consultas en React.
 
 La ruta `/sobre` presenta a Cristina de Armas. La ruta `/pedir-cita` muestra un aviso hasta que se defina el canal de reserva. Las rutas desconocidas muestran la página 404 con un enlace para volver al inicio.
 

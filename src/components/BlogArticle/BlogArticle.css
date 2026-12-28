@@ -21,12 +21,6 @@
   text-wrap: pretty;
 }
 
-.blog-sample {
-  margin-top: 1.25rem;
-  color: var(--color-slate-light);
-  font-size: var(--page-small-size);
-}
-
 .blog-article {
   width: min(100%, 46rem);
   margin-inline: auto;
@@ -35,10 +29,6 @@
 .blog-article-header h1 {
   margin-top: 0.45rem;
   text-wrap: balance;
-}
-
-.blog-article-header .blog-sample {
-  margin-top: 0.75rem;
 }
 
 .blog-article .blog-photo {
