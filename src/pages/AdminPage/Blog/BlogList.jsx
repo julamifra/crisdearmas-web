@@ -1,5 +1,8 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router'
+import BlogPagination from '../../../components/BlogPagination/BlogPagination.jsx'
+import { blogCategories } from '../../../data/blog/blogModel.js'
+import { defaultBlogPageSize, paginateArticles } from '../../../data/blog/blogPagination.js'
 import { blogCopy } from '../../../i18n/blogCopy.js'
 import { deleteAdminArticle } from '../../../services/blog/adminBlogService.js'
 import { routes } from '../../../routes.js'
@@ -7,6 +10,7 @@ import BlogPhoto from '../../../components/BlogArticle/BlogPhoto.jsx'
 import { AdminBackLink } from '../Layout/AdminLayout.jsx'
 import { BlogConfirmation } from './BlogDialog.jsx'
 import BlogHeader from './BlogHeader.jsx'
+import BlogStatus from './BlogStatus.jsx'
 
 function BlogListRow({ record, copy, language, dateFormat, editPath, onDelete }) {
   const post = record.draft
@@ -26,9 +30,7 @@ function BlogListRow({ record, copy, language, dateFormat, editPath, onDelete })
         <p>{subtitle}</p>
       </div>
       <div className="admin-blog-row-state">
-        <span className="admin-blog-status" data-published={Boolean(record.published)}>
-          {record.published ? copy.published : copy.draft}
-        </span>
+        <BlogStatus published={record.published} copy={copy} />
         {record.pending && <small>{copy.pending}</small>}
       </div>
       <div className="admin-blog-row-date">
@@ -49,18 +51,30 @@ function BlogListRow({ record, copy, language, dateFormat, editPath, onDelete })
 export default function BlogList({ records, copy, language, base, suffix, backToAdmin }) {
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState('all')
+  const [category, setCategory] = useState('all')
+  const [page, setPage] = useState(1)
+  const [pageSize, setPageSize] = useState(defaultBlogPageSize)
   const [deleting, setDeleting] = useState(null)
   const [deletePending, setDeletePending] = useState(false)
   const [deletedIds, setDeletedIds] = useState([])
   const [feedback, setFeedback] = useState(null)
+  const countRef = useRef(null)
   const dateFormat = new Intl.DateTimeFormat(language, { dateStyle: 'medium' })
   const normalizedQuery = query.trim().toLocaleLowerCase(language)
   const remaining = records.filter(record => !deletedIds.includes(record.id))
   const results = remaining.filter(record => {
     const status = record.published ? 'published' : 'draft'
     const titles = [record.draft.es.title, record.draft.en.title]
-    return (filter === 'all' || filter === status) && titles.some(title => title.toLocaleLowerCase(language).includes(normalizedQuery))
+    return (filter === 'all' || filter === status)
+      && (category === 'all' || category === record.draft.category)
+      && titles.some(title => title.toLocaleLowerCase(language).includes(normalizedQuery))
   })
+  const { articles: pageArticles, ...pagination } = paginateArticles(results, page, pageSize)
+
+  function changePage(nextPage) {
+    setPage(nextPage)
+    countRef.current?.focus()
+  }
 
   async function deletePost() {
     if (deletePending) return
@@ -87,31 +101,61 @@ export default function BlogList({ records, copy, language, base, suffix, backTo
         <div className="admin-blog-filters">
           <label>
             <span>{copy.search}</span>
-            <input type="search" value={query} onChange={event => setQuery(event.target.value)} />
+            <input type="search" value={query} onChange={event => {
+              setQuery(event.target.value)
+              setPage(1)
+            }} />
           </label>
           <label>
             <span>{copy.filter}</span>
-            <select value={filter} onChange={event => setFilter(event.target.value)}>
+            <select value={filter} onChange={event => {
+              setFilter(event.target.value)
+              setPage(1)
+            }}>
               {['all', 'draft', 'published'].map(key => <option key={key} value={key}>{copy[key]}</option>)}
             </select>
           </label>
+          <label>
+            <span>{copy.category}</span>
+            <select value={category} onChange={event => {
+              setCategory(event.target.value)
+              setPage(1)
+            }}>
+              <option value="all">{copy.allCategories}</option>
+              {blogCategories.map(key => (
+                <option key={key} value={key}>{blogCopy[language].categories[key]}</option>
+              ))}
+              <option value="">{copy.uncategorized}</option>
+            </select>
+          </label>
         </div>
-        <p className="admin-blog-count" role="status">{copy.count(results.length)}</p>
+        <p className="admin-blog-count" ref={countRef} tabIndex={-1} role="status">{copy.count(results.length)}</p>
         {feedback && <p className="admin-blog-feedback" role={feedback.error ? 'alert' : 'status'}>{feedback.message}</p>}
         {results.length ? (
-          <ul className="admin-blog-rows" role="list">
-            {results.map(record => (
-              <BlogListRow
-                key={record.id}
-                record={record}
-                copy={copy}
-                language={language}
-                dateFormat={dateFormat}
-                editPath={base + '/' + record.id + suffix}
-                onDelete={() => setDeleting(record)}
-              />
-            ))}
-          </ul>
+          <>
+            <ul className="admin-blog-rows" role="list">
+              {pageArticles.map(record => (
+                <BlogListRow
+                  key={record.id}
+                  record={record}
+                  copy={copy}
+                  language={language}
+                  dateFormat={dateFormat}
+                  editPath={base + '/' + record.id + suffix}
+                  onDelete={() => setDeleting(record)}
+                />
+              ))}
+            </ul>
+            <BlogPagination
+              {...pagination}
+              language={language}
+              onPageChange={changePage}
+              onPageSizeChange={size => {
+                setPageSize(size)
+                changePage(1)
+              }}
+            />
+          </>
         ) : <p className="admin-blog-empty">{remaining.length ? copy.noResults : copy.empty}</p>}
       </section>
       {deleting && (

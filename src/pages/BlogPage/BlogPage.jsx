@@ -1,9 +1,12 @@
-import { useCallback } from 'react'
+import { useCallback, useRef } from 'react'
 import { Link, useOutletContext, useSearchParams } from 'react-router'
+import BlogPagination from '../../components/BlogPagination/BlogPagination.jsx'
 import BlogPhoto from '../../components/BlogArticle/BlogPhoto.jsx'
 import BlogPageFrame from '../../components/BlogPageFrame/BlogPageFrame.jsx'
+import PageAction from '../../components/PageAction/PageAction.jsx'
+import { defaultBlogPageSize, paginateArticles } from '../../data/blog/blogPagination.js'
 import { blogCopy } from '../../i18n/blogCopy.js'
-import { articlePath } from '../../routes.js'
+import { articlePath, routes } from '../../routes.js'
 import { listPublicArticles } from '../../services/blog/publicBlogService.js'
 import useAsyncQuery from '../../hooks/useAsyncQuery.js'
 import { brand } from '../../data/site.js'
@@ -31,38 +34,65 @@ function ArticleListItem({ article, copy, language }) {
 }
 
 export default function BlogPage() {
-  const { t, language } = useOutletContext()
+  const { t, language, suffix } = useOutletContext()
   const [params, setParams] = useSearchParams()
+  const headingRef = useRef(null)
   const copy = blogCopy[language]
   const requestedCategory = params.get('categoria')
   const category = Object.hasOwn(copy.categories, requestedCategory) ? requestedCategory : 'all'
   const load = useCallback(signal => listPublicArticles(language, category, signal), [language, category])
   const { data: published, loading, error, retry } = useAsyncQuery(load)
   const featuredRecord = category === 'all' ? published?.find(record => record.content.featured) : undefined
-  const featured = featuredRecord?.content
-  const results = published?.filter(record => record !== featuredRecord) ?? []
+  const orderedArticles = featuredRecord
+    ? [featuredRecord, ...published.filter(record => record !== featuredRecord)]
+    : published ?? []
+  const { articles: pageArticles, ...pagination } = paginateArticles(
+    orderedArticles, params.get('pagina'), params.get('por-pagina'),
+  )
+  const featured = pagination.page === 1 ? featuredRecord?.content : undefined
+  const results = featured ? pageArticles.slice(1) : pageArticles
+  const empty = published?.length === 0
+  const emptyBlog = empty && category === 'all'
   const heading = category === 'all' ? copy.latest : copy.categories[category]
 
   function filterBy(nextCategory) {
     const next = new URLSearchParams(params)
     if (nextCategory === 'all') next.delete('categoria')
     else next.set('categoria', nextCategory)
+    next.delete('pagina')
     setParams(next)
+  }
+
+  function changePage(nextPage, nextSize = pagination.pageSize) {
+    const next = new URLSearchParams(params)
+    if (nextPage === 1) next.delete('pagina')
+    else next.set('pagina', String(nextPage))
+    if (nextSize === defaultBlogPageSize) next.delete('por-pagina')
+    else next.set('por-pagina', String(nextSize))
+    setParams(next)
+    headingRef.current?.focus()
   }
 
   return (
     <BlogPageFrame>
       <title>{t.blog + ' | ' + brand.wordmark}</title>
-      <div className="blog-layout">
+      <div className={emptyBlog ? 'blog-layout blog-layout-empty' : 'blog-layout'}>
         <div className="blog-heading">
-          <h1>{t.blog}</h1>
-          <div className="blog-filters" role="group" aria-label={copy.filters}>
-            {Object.entries(copy.categories).map(([key, label]) => (
-              <button key={key} type="button" aria-pressed={key === category} onClick={() => key !== category && filterBy(key)}>
-                {label}
-              </button>
-            ))}
-          </div>
+          {emptyBlog && (
+            <div className="blog-empty-mark" aria-hidden="true">
+              <span className="icon" />
+            </div>
+          )}
+          <h1 ref={headingRef} tabIndex={-1}>{t.blog}</h1>
+          {!emptyBlog && (
+            <div className="blog-filters" role="group" aria-label={copy.filters}>
+              {Object.entries(copy.categories).map(([key, label]) => (
+                <button key={key} type="button" aria-pressed={key === category} onClick={() => key !== category && filterBy(key)}>
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         {published && <p className="sr-only" role="status">{copy.results(published.length)}</p>}
@@ -70,14 +100,33 @@ export default function BlogPage() {
         {featured && <FeaturedArticle article={featured} copy={copy} language={language} />}
 
         <section className="blog-results" aria-labelledby="blog-results-title">
-          <h2 id="blog-results-title">{heading}</h2>
+          <h2 id="blog-results-title">{emptyBlog ? copy.emptyBlogTitle : heading}</h2>
           {loading && <p role="status">{t.loading}</p>}
           {error && <div><p role="alert">{copy.loadError}</p><button type="button" onClick={retry}>{copy.retry}</button></div>}
-          {published && (results.length ? (
+          {results.length > 0 && (
             <ul className="blog-list" role="list">
               {results.map(record => <ArticleListItem key={record.id} article={record.content} copy={copy} language={language} />)}
             </ul>
-          ) : !featured && <p>{copy.empty}</p>)}
+          )}
+          {published?.length > 0 && (
+            <BlogPagination
+              {...pagination}
+              language={language}
+              onPageChange={changePage}
+              onPageSizeChange={size => changePage(1, size)}
+            />
+          )}
+          {empty && (emptyBlog ? (
+            <>
+              <p className="blog-empty-intro">{copy.emptyBlogIntro}</p>
+              <PageAction className="blog-empty-action" to={routes.about + suffix}>{copy.emptyBlogAction}</PageAction>
+            </>
+          ) : (
+            <div className="blog-empty-category">
+              <p>{copy.empty}</p>
+              <button type="button" className="blog-reset-filter" onClick={() => filterBy('all')}>{copy.clearFilter}</button>
+            </div>
+          ))}
         </section>
       </div>
     </BlogPageFrame>

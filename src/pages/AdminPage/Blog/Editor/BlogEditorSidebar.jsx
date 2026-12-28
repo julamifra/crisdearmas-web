@@ -1,13 +1,11 @@
-import { Link } from 'react-router'
 import { blogCategories } from '../../../../data/blog/blogModel.js'
 import { blogCopy } from '../../../../i18n/blogCopy.js'
-import { articlePath } from '../../../../routes.js'
 import BlogCoverField from './BlogCoverField.jsx'
 import BlogField from './BlogField.jsx'
 
 export default function BlogEditorSidebar({
-  draft, published, language, locale, copy, onChange, coverSource, coverError,
-  onRetryCover, onChangeCover, onUploading, onCoverError, onWithdraw,
+  draft, language, copy, onChange, coverSource, coverError,
+  onRetryCover, onChangeCover, onUploading, onCoverError,
 }) {
   return (
     <aside className="admin-blog-editor-sidebar">
@@ -28,12 +26,6 @@ export default function BlogEditorSidebar({
           <input type="checkbox" checked={draft.featured} onChange={event => onChange('featured', event.target.checked)} />
           {copy.feature}
         </label>
-        {published && (
-          <div className="admin-blog-public-actions">
-            <Link to={articlePath(published.content[locale].slug, locale)} target="_blank" rel="noopener">{copy.publicLink}</Link>
-            <button type="button" className="admin-blog-button danger" onClick={onWithdraw}>{copy.withdraw}</button>
-          </div>
-        )}
       </section>
       <section className="admin-blog-panel">
         <h2>{copy.cover}</h2>

@@ -1,9 +1,11 @@
-﻿import { useCallback, useRef, useState } from 'react'
-import { useLocation, useNavigate } from 'react-router'
+﻿import { useCallback, useMemo, useRef, useState } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router'
 import { blogLanguages } from '../../../../data/blog/blogModel.js'
+import { articlePath } from '../../../../routes.js'
 import { AdminBackLink } from '../../Layout/AdminLayout.jsx'
 import { BlogConfirmation } from '../BlogDialog.jsx'
 import BlogHeader from '../BlogHeader.jsx'
+import BlogStatus from '../BlogStatus.jsx'
 import { languageNames } from '../adminBlogCopy.js'
 import BlogEditorSidebar from './BlogEditorSidebar.jsx'
 import BlogLanguageFields from './BlogLanguageFields.jsx'
@@ -55,6 +57,12 @@ export default function BlogEditor({ record, copy, language, base, suffix }) {
   const blocked = saving || uploading
   const clientIssues = showIssues ? draftIssues(draft, coverBroken || Boolean(cover.error)) : null
   const issues = serverIssue ?? clientIssues
+  const published = savedRecord?.published
+  const pending = useMemo(() => {
+    // Both snapshots come from the same JSONB response, with the same key ordering.
+    return Boolean(published && JSON.stringify(savedRecord.draft) !== JSON.stringify(published.content))
+  }, [published, savedRecord])
+  const draftStatus = dirty ? copy.unsaved : pending ? copy.pending : null
 
   function changeCover(image, path) {
     setCoverBroken(false)
@@ -114,7 +122,7 @@ export default function BlogEditor({ record, copy, language, base, suffix }) {
 
   const confirmation = dialog === 'withdraw'
     ? { title: copy.withdrawConfirm, description: copy.withdrawBody, confirmLabel: copy.withdraw }
-    : { title: copy.confirmSlugs, description: copy.slugChange, confirmLabel: copy.publishUpdate }
+    : { title: copy.confirmSlugs, description: copy.slugChange, confirmLabel: published ? copy.publishUpdate : copy.publish }
 
   return (
     <>
@@ -123,12 +131,28 @@ export default function BlogEditor({ record, copy, language, base, suffix }) {
       }}>
         {copy.back}
       </AdminBackLink>
-      <BlogHeader title={record ? copy.editPost : copy.newPost} description={dirty ? copy.unsaved : undefined}>
-        <div className="admin-blog-actions">
+      <BlogHeader
+        title={record ? copy.editPost : copy.newPost}
+        details={(
+          <div className="admin-blog-editor-status">
+            <div className="admin-blog-public-actions">
+              <BlogStatus published={Boolean(published)} copy={copy} />
+              {published && (
+                <>
+                  <Link to={articlePath(published.content[locale].slug, locale)} target="_blank" rel="noopener">{copy.publicLink}</Link>
+                  <button type="button" className="admin-blog-withdraw" disabled={blocked} onClick={() => setDialog('withdraw')}>{copy.withdraw}</button>
+                </>
+              )}
+            </div>
+            {draftStatus && <p className="admin-blog-draft-status">{draftStatus}</p>}
+          </div>
+        )}
+      >
+        <div className="admin-blog-actions admin-blog-editor-actions">
           <button type="button" className="admin-blog-button" disabled={blocked} onClick={() => setDialog('preview')}>{copy.preview}</button>
           <button type="button" className="admin-blog-button" disabled={blocked} onClick={() => saveArticle('draft')}>{copy.save}</button>
           <button type="button" className="admin-blog-button primary" disabled={blocked || cover.loading} onClick={requestPublication}>
-            {savedRecord?.published ? copy.publishUpdate : copy.publish}
+            {published ? copy.publishUpdate : copy.publish}
           </button>
         </div>
       </BlogHeader>
@@ -144,9 +168,7 @@ export default function BlogEditor({ record, copy, language, base, suffix }) {
         <BlogLanguageFields draft={draft} locale={locale} onLocaleChange={setLocale} onChange={updateTranslation} copy={copy} />
         <BlogEditorSidebar
           draft={draft}
-          published={savedRecord?.published}
           language={language}
-          locale={locale}
           copy={copy}
           onChange={updateShared}
           coverSource={coverSource}
@@ -155,12 +177,11 @@ export default function BlogEditor({ record, copy, language, base, suffix }) {
           onChangeCover={changeCover}
           onUploading={setUploading}
           onCoverError={setCoverBroken}
-          onWithdraw={() => { if (!blocked) setDialog('withdraw') }}
         />
       </div>
 
       {dialog === 'preview' && (
-        <BlogPreview draft={{ ...draft, image: coverSource ?? '' }} locale={locale} published={savedRecord?.published} copy={copy} onLocaleChange={setLocale} onClose={closeDialog} />
+        <BlogPreview draft={{ ...draft, image: coverSource ?? '' }} locale={locale} published={published} copy={copy} onLocaleChange={setLocale} onClose={closeDialog} />
       )}
       {(dialog === 'publish' || dialog === 'withdraw') && (
         <BlogConfirmation {...confirmation} cancelLabel={copy.cancel} onCancel={closeDialog} onConfirm={() => saveArticle(dialog)} pending={saving} />
