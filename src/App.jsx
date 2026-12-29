@@ -4,6 +4,7 @@ import PageLayout from './components/PageLayout/PageLayout.jsx'
 import HomePage from './pages/HomePage/HomePage.jsx'
 import AppointmentPage from './pages/AppointmentPage/AppointmentPage.jsx'
 import AboutPage from './pages/AboutPage/AboutPage.jsx'
+import BlogPage from './pages/BlogPage/BlogPage.jsx'
 import TherapyPage from './pages/TherapyPage/TherapyPage.jsx'
 import ProfessionalsPage from './pages/ProfessionalsPage/ProfessionalsPage.jsx'
 import ContactPage from './pages/ContactPage/ContactPage.jsx'
@@ -11,7 +12,6 @@ import NotFoundPage from './pages/NotFoundPage/NotFoundPage.jsx'
 import { consultationRoutes, legalNavigation, routes } from './routes.js'
 
 const AdminPage = lazy(() => import('./pages/AdminPage/AdminPage.jsx'))
-const BlogPage = lazy(() => import('./pages/BlogPage/BlogPage.jsx'))
 const BlogArticlePage = lazy(() => import('./pages/BlogArticlePage/BlogArticlePage.jsx'))
 const LegalPage = lazy(() => import('./pages/LegalPage/LegalPage.jsx'))
 

@@ -2,6 +2,7 @@ import { useCallback } from 'react'
 import { Link, Navigate, useOutletContext, useParams } from 'react-router'
 import BlogArticle from '../../components/BlogArticle/BlogArticle.jsx'
 import BlogPageFrame from '../../components/BlogPageFrame/BlogPageFrame.jsx'
+import PageLoading from '../../components/PageLoading/PageLoading.jsx'
 import BlogArticleMetadata from './BlogArticleMetadata.jsx'
 import { blogCopy } from '../../i18n/blogCopy.js'
 import { getPublicArticle } from '../../services/blog/publicBlogService.js'
@@ -11,13 +12,13 @@ import NotFoundPage from '../NotFoundPage/NotFoundPage.jsx'
 import './BlogArticlePage.css'
 
 export default function BlogArticlePage() {
-  const { language, suffix, t } = useOutletContext()
+  const { language, suffix } = useOutletContext()
   const { slug } = useParams()
   const load = useCallback(signal => getPublicArticle(language, slug, signal), [language, slug])
   const { data: record, loading, error, retry } = useAsyncQuery(load)
   const copy = blogCopy[language]
 
-  if (loading) return <p className="page-content page-centered" role="status">{t.loading}</p>
+  if (loading) return <BlogPageFrame><PageLoading>{copy.loadingArticle}</PageLoading></BlogPageFrame>
   if (error) return (
     <div className="page-content page-centered">
       <p role="alert">{copy.loadError}</p>

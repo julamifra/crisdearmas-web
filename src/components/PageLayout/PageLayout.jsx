@@ -5,6 +5,7 @@ import { siteCopy } from '../../i18n/siteCopy.js'
 import { routes } from '../../routes.js'
 import Header from '../Header/Header.jsx'
 import Footer from '../Footer/Footer.jsx'
+import PageLoading from '../PageLoading/PageLoading.jsx'
 import './PageLayout.css'
 
 export default function PageLayout() {
@@ -46,7 +47,7 @@ export default function PageLayout() {
     <div className="site relative isolate flex min-h-svh flex-col" lang={language} data-theme={theme}>
       <Header t={t} suffix={suffix} logoSrc={logoSrc} language={language} onLanguageChange={changeLanguage} />
       <main className="site-main relative isolate min-h-svh overflow-clip">
-        <Suspense fallback={<p className="page-content page-centered" role="status">{t.loading}</p>}>
+        <Suspense fallback={<div className="page-content page-centered"><PageLoading>{t.loading}</PageLoading></div>}>
           <Outlet context={{ t, language, suffix }} />
         </Suspense>
       </main>

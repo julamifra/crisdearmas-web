@@ -4,6 +4,7 @@ import BlogPagination from '../../components/BlogPagination/BlogPagination.jsx'
 import BlogPhoto from '../../components/BlogArticle/BlogPhoto.jsx'
 import BlogPageFrame from '../../components/BlogPageFrame/BlogPageFrame.jsx'
 import PageAction from '../../components/PageAction/PageAction.jsx'
+import PageLoading from '../../components/PageLoading/PageLoading.jsx'
 import { defaultBlogPageSize, paginateArticles } from '../../data/blog/blogPagination.js'
 import { blogCopy } from '../../i18n/blogCopy.js'
 import { articlePath, routes } from '../../routes.js'
@@ -76,58 +77,61 @@ export default function BlogPage() {
   return (
     <BlogPageFrame>
       <title>{t.blog + ' | ' + brand.wordmark}</title>
-      <div className={emptyBlog ? 'blog-layout blog-layout-empty' : 'blog-layout'}>
+      <div className="blog-layout">
         <div className="blog-heading">
-          {emptyBlog && (
-            <div className="blog-empty-mark" aria-hidden="true">
-              <span className="icon" />
-            </div>
-          )}
           <h1 ref={headingRef} tabIndex={-1}>{t.blog}</h1>
-          {!emptyBlog && (
-            <div className="blog-filters" role="group" aria-label={copy.filters}>
-              {Object.entries(copy.categories).map(([key, label]) => (
-                <button key={key} type="button" aria-pressed={key === category} onClick={() => key !== category && filterBy(key)}>
-                  {label}
-                </button>
-              ))}
-            </div>
-          )}
+          <div className="blog-filters" role="group" aria-label={copy.filters}>
+            {Object.entries(copy.categories).map(([key, label]) => (
+              <button key={key} type="button" aria-pressed={key === category} onClick={() => key !== category && filterBy(key)}>
+                {label}
+              </button>
+            ))}
+          </div>
         </div>
 
         {published && <p className="sr-only" role="status">{copy.results(published.length)}</p>}
 
         {featured && <FeaturedArticle article={featured} copy={copy} language={language} />}
 
-        <section className="blog-results" aria-labelledby="blog-results-title">
-          <h2 id="blog-results-title">{emptyBlog ? copy.emptyBlogTitle : heading}</h2>
-          {loading && <p role="status">{t.loading}</p>}
-          {error && <div><p role="alert">{copy.loadError}</p><button type="button" onClick={retry}>{copy.retry}</button></div>}
-          {results.length > 0 && (
-            <ul className="blog-list" role="list">
-              {results.map(record => <ArticleListItem key={record.id} article={record.content} copy={copy} language={language} />)}
-            </ul>
-          )}
-          {published?.length > 0 && (
+        {loading && <div className="blog-state"><PageLoading>{copy.loadingArticles}</PageLoading></div>}
+        {error && (
+          <div className="blog-state">
+            <p role="alert">{copy.loadError}</p>
+            <button type="button" className="blog-state-button" onClick={retry}>{copy.retry}</button>
+          </div>
+        )}
+        {empty && (
+          <section className="blog-state" aria-labelledby="blog-empty-title">
+            <div className="blog-empty-mark" aria-hidden="true">
+              <span className="icon" />
+            </div>
+            <h2 id="blog-empty-title">{emptyBlog ? copy.emptyBlogTitle : copy.empty}</h2>
+            {emptyBlog ? (
+              <>
+                <p className="blog-empty-intro">{copy.emptyBlogIntro}</p>
+                <PageAction className="blog-empty-action" to={routes.about + suffix}>{copy.emptyBlogAction}</PageAction>
+              </>
+            ) : (
+              <button type="button" className="blog-state-button" onClick={() => filterBy('all')}>{copy.clearFilter}</button>
+            )}
+          </section>
+        )}
+        {published?.length > 0 && (
+          <section className="blog-results" aria-labelledby="blog-results-title">
+            <h2 id="blog-results-title">{heading}</h2>
+            {results.length > 0 && (
+              <ul className="blog-list" role="list">
+                {results.map(record => <ArticleListItem key={record.id} article={record.content} copy={copy} language={language} />)}
+              </ul>
+            )}
             <BlogPagination
               {...pagination}
               language={language}
               onPageChange={changePage}
               onPageSizeChange={size => changePage(1, size)}
             />
-          )}
-          {empty && (emptyBlog ? (
-            <>
-              <p className="blog-empty-intro">{copy.emptyBlogIntro}</p>
-              <PageAction className="blog-empty-action" to={routes.about + suffix}>{copy.emptyBlogAction}</PageAction>
-            </>
-          ) : (
-            <div className="blog-empty-category">
-              <p>{copy.empty}</p>
-              <button type="button" className="blog-reset-filter" onClick={() => filterBy('all')}>{copy.clearFilter}</button>
-            </div>
-          ))}
-        </section>
+          </section>
+        )}
       </div>
     </BlogPageFrame>
   )

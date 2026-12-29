@@ -1,0 +1,36 @@
+.page-loading {
+  display: grid;
+  justify-items: center;
+  align-self: center;
+  gap: 0.8rem;
+  padding-inline: 1rem;
+  color: var(--accent);
+  text-align: center;
+  line-height: 1.4;
+}
+
+.page-loading-indicator {
+  width: 2rem;
+  height: 2px;
+  border-radius: 999px;
+  background-color: color-mix(in srgb, currentColor 28%, transparent);
+}
+
+.page-loading-indicator::after {
+  display: block;
+  width: 50%;
+  height: 100%;
+  border-radius: inherit;
+  background-color: currentColor;
+  content: '';
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-loading-indicator::after {
+    animation: page-loading-sweep 900ms ease-in-out infinite alternate;
+  }
+}
+
+@keyframes page-loading-sweep {
+  to { transform: translateX(100%); }
+}

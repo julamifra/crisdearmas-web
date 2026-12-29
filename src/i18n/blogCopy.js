@@ -1,5 +1,7 @@
 export const blogCopy = {
   es: {
+    loadingArticles: 'Cargando artículos…',
+    loadingArticle: 'Cargando artículo…',
     loadError: 'No se pudo cargar el blog.',
     retry: 'Volver a intentar',
     filters: 'Filtrar artículos por tema',
@@ -25,6 +27,8 @@ export const blogCopy = {
     },
   },
   en: {
+    loadingArticles: 'Loading articles…',
+    loadingArticle: 'Loading article…',
     loadError: 'Unable to load the blog.',
     retry: 'Try again',
     filters: 'Filter articles by topic',
